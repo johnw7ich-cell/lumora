@@ -12,6 +12,16 @@ const REGIONS = {
 const FREE_SHIP_THRESHOLD = { GBP: 3000, EUR: 3500, USD: 7500 };
 const FLAT_SHIPPING = { GBP: 499, EUR: 599, USD: 999 };
 
+// --- Sale: 30% off storewide through Dec 25, 2026 23:59 UTC ---
+// Black Friday slide ends Nov 30, Christmas slide ends Dec 25 (see
+// data-sale-end on the carousel slides in index.html). After the cutoff the
+// 0.7 factor switches off automatically and full prices return — the same
+// cutoff lives in functions/api/_lib.js, so the browser price and the Stripe
+// amount always agree. Base prices (usd) are never changed.
+const SALE_FACTOR = 0.7;
+const SALE_END = new Date('2026-12-25T23:59:59Z');
+function saleActive() { return Date.now() <= SALE_END.getTime(); }
+
 const PRODUCTS = [
   { sku: 'lumora-ceiling-round-18w', name: 'Round LED Ceiling Light 18W', cat: 'ceiling', usd: 19.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/round-ceiling-light.jpg', avail: 'UKIE',
     blurb: 'The everyday ceiling light. Slim round flush-mount disc with an even, glare-free glow.',
@@ -111,12 +121,30 @@ const CAT_STORY = {
   power: { slogan: 'One lead. The whole desk.', img: 'images/story-power.jpg', alt: 'A tidy desk with a power strip underneath' },
 };
 
-function priceCents(usd, currency) {
+function origPriceCents(usd, currency) {
   const unit = Math.floor(usd * (RATES[currency] ?? 1)) + 0.99;
   return Math.round(unit * 100);
 }
+// Single place where the sale factor applies — cards, PDP, related items and
+// the cart subtotal all go through priceCents, so they can never disagree.
+function priceCents(usd, currency) {
+  const full = origPriceCents(usd, currency);
+  return saleActive() ? Math.round(full * SALE_FACTOR) : full;
+}
 function money(cents, currency) {
   return (SYMBOLS[currency] || '') + (cents / 100).toFixed(2);
+}
+// Sale display: sale price + struck-through original + −30% badge.
+// After the sale ends this returns the plain full price.
+function priceHTML(usd, currency) {
+  const sale = priceCents(usd, currency);
+  if (!saleActive()) return money(sale, currency);
+  return `<span class="sale-badge">−30%</span> <span class="sale-price">${money(sale, currency)}</span> <s class="was-price">${money(origPriceCents(usd, currency), currency)}</s>`;
+}
+function lineTotalHTML(usd, qty, currency) {
+  const sale = priceCents(usd, currency) * qty;
+  if (!saleActive()) return money(sale, currency);
+  return `${money(sale, currency)} <s class="was-price">${money(origPriceCents(usd, currency) * qty, currency)}</s>`;
 }
 
 // --- Region ---
@@ -204,7 +232,7 @@ function renderProducts() {
       <h3><a class="pdp-link" href="/product?sku=${p.sku}">${p.name}</a></h3>
       <p class="blurb">${p.blurb}</p>
       <div class="spec">${p.spec}</div>
-      <div class="price">${money(priceCents(p.usd, currency()), currency())}</div>
+      <div class="price">${priceHTML(p.usd, currency())}</div>
       <div class="variant-row" data-sku="${p.sku}">${p.cct.map((c, i) =>
         `<button data-variant="${c}" class="${i === 0 ? 'active' : ''}">${c}</button>`).join('')}</div>
       <button class="add-btn" data-sku="${p.sku}" ${blocked ? 'disabled' : ''}>${blocked ? blockedLabel(p) : 'Add to basket'}</button>
@@ -260,7 +288,7 @@ function renderPDP() {
         <div class="tag">${CAT_LABELS[p.cat]}</div>
         <h1>${p.name}</h1>
         <p class="pdp-blurb">${p.blurb}</p>
-        <div class="pdp-price">${money(priceCents(p.usd, currency()), currency())}</div>
+        <div class="pdp-price">${priceHTML(p.usd, currency())}</div>
         <div class="variant-row" id="pdp-variants">${p.cct.map((c, i) =>
           `<button data-variant="${c}" class="${i === 0 ? 'active' : ''}">${c}</button>`).join('')}</div>
         <button class="add-btn pdp-add" id="pdp-add" ${blocked ? 'disabled' : ''}>${blocked ? blockedLabel(p) : 'Add to basket'}</button>
@@ -279,7 +307,7 @@ function renderPDP() {
         <a class="pdp-link" href="/product?sku=${r.sku}"><div class="art"><img src="/${r.img}" alt="${r.name}" loading="lazy"></div></a>
         <div class="tag">${CAT_LABELS[r.cat]}</div>
         <h3><a class="pdp-link" href="/product?sku=${r.sku}">${r.name}</a></h3>
-        <div class="price">${money(priceCents(r.usd, currency()), currency())}</div>
+        <div class="price">${priceHTML(r.usd, currency())}</div>
       </article>`).join('')}</div></section>` : ''}`;
   host.querySelectorAll('#pdp-variants button').forEach(b => {
     b.addEventListener('click', () => {
@@ -317,6 +345,10 @@ function renderCart() {
   $('#cart-count').textContent = cartCount();
   const body = $('#cart-body');
   const subtotal = cartSubtotal();
+  const origSubtotal = cart.reduce((sum, i) => {
+    const p = PRODUCTS.find(p => p.sku === i.sku);
+    return p ? sum + origPriceCents(p.usd, currency()) * i.qty : sum;
+  }, 0);
   const { shipping, free } = shippingFor(subtotal);
   if (!cart.length) {
     body.innerHTML = '<div class="empty-cart">Your basket is empty.</div>';
@@ -329,7 +361,7 @@ function renderCart() {
     if (!p) return '';
     return `<div class="cart-item">
       <div class="ci-top"><div><div class="ci-name">${p.name}</div><div class="ci-var">${i.variant}</div></div>
-      <div class="ci-price">${money(priceCents(p.usd, currency()) * i.qty, currency())}</div></div>
+      <div class="ci-price">${lineTotalHTML(p.usd, i.qty, currency())}</div></div>
       <div class="ci-controls">
         <button data-act="dec" data-idx="${idx}">−</button><span>${i.qty}</span><button data-act="inc" data-idx="${idx}">+</button>
         <button class="ci-remove" data-act="rm" data-idx="${idx}">Remove</button>
@@ -343,6 +375,7 @@ function renderCart() {
     : `<div class="free-ship">Add ${money(remaining, currency())} more for free delivery</div>`;
   $('#cart-totals').innerHTML = `${freeMsg}
     <div class="totals">
+      ${saleActive() ? `<div class="row save"><span>You save (30% off)</span><span>−${money(origSubtotal - subtotal, currency())}</span></div>` : ''}
       <div class="row"><span>Subtotal</span><span>${money(subtotal, currency())}</span></div>
       <div class="row"><span>Delivery</span><span>${shipping === 0 ? 'FREE' : money(shipping, currency())}</span></div>
       <div class="row grand"><span>Total</span><span>${money(subtotal + shipping, currency())}</span></div>
@@ -365,8 +398,22 @@ function renderCart() {
 function initCarousel() {
   const car = $('#hero-carousel');
   if (!car) return;
-  const slides = [...car.querySelectorAll('.slide')];
-  const dots = [...car.querySelectorAll('.dot')];
+  // Sale slides expire: drop any slide (and its matching dot) whose
+  // data-sale-end has passed, so the dots always match the visible slides.
+  // Black Friday ends Nov 30, 2026; Christmas ends Dec 25, 2026 (UTC).
+  let slides = [...car.querySelectorAll('.slide')];
+  let dots = [...car.querySelectorAll('.dot')];
+  const now = Date.now();
+  slides.forEach((s, i) => {
+    const end = s.dataset.saleEnd;
+    if (end && now > new Date(end).getTime()) {
+      s.remove();
+      if (dots[i]) dots[i].remove();
+    }
+  });
+  slides = [...car.querySelectorAll('.slide')];
+  dots = [...car.querySelectorAll('.dot')];
+  if (!slides.length) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = 0, timer = null;
   function go(n) {
@@ -387,6 +434,7 @@ function initCarousel() {
   dots.forEach((d, i) => d.addEventListener('click', () => { go(i); start(); }));
   car.addEventListener('mouseenter', stop);
   car.addEventListener('mouseleave', start);
+  go(0);
   start();
 }
 

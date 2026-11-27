@@ -13,7 +13,7 @@
 //   server-recomputed lines, and returns payment_mode 'stripe' + checkout_url.
 //   The signed webhook (stripe-webhook.js) is what flips the order to 'paid'
 //   — never this response.
-import { sb, json, unitCents, validVariant, validEmail, shippingFor, orderNo } from './_lib.js';
+import { sb, json, unitCents, origUnitCents, validVariant, validEmail, shippingFor, orderNo } from './_lib.js';
 
 const SHOP_URL = 'https://lumora-du0.pages.dev';
 
@@ -85,6 +85,7 @@ export async function onRequestPost({ request, env }) {
 
     const isUS = ['united states', 'usa', 'us', 'america'].includes(country.toLowerCase());
     let subtotal = 0;
+    let discount = 0;
     const lines = [];
     for (const i of items) {
       const p = bySku[i.sku];
@@ -97,8 +98,13 @@ export async function onRequestPost({ request, env }) {
         return json({ error: `Invalid option for ${p.name}: ${variant}` }, 400);
       }
       const qty = Math.min(99, Math.floor(i.qty));
+      // Sale: unitCents applies the same 0.7 factor (through Dec 25, 2026
+      // 23:59 UTC) as the storefront, so the Stripe amount matches the
+      // displayed sale price exactly. discount_cents records the saving.
+      const origUnit = origUnitCents(Number(p.usd_base), currency);
       const unit = unitCents(Number(p.usd_base), currency);
       subtotal += unit * qty;
+      discount += (origUnit - unit) * qty;
       lines.push({ sku: p.sku, name: variant ? `${p.name} — ${variant}` : p.name, unit_price_cents: unit, qty });
     }
 
@@ -112,7 +118,7 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({
         order_no: no, email, customer_name: body.name || null,
         address: body.address || null, country, currency,
-        subtotal_cents: subtotal, discount_cents: 0,
+        subtotal_cents: subtotal, discount_cents: discount,
         shipping_cents: shipping, total_cents: total,
         promo_code: null, status: 'pending', payment_provider: null,
       }),
@@ -129,7 +135,7 @@ export async function onRequestPost({ request, env }) {
         body: JSON.stringify({ payment_provider: 'stripe', payment_ref: session.id }),
       });
       return json({
-        order_no: no, currency, subtotal_cents: subtotal, discount_cents: 0,
+        order_no: no, currency, subtotal_cents: subtotal, discount_cents: discount,
         shipping_cents: shipping, free_shipping: freeShip, free_ship_threshold_cents: threshold,
         total_cents: total, status: 'pending', payment_mode: 'stripe',
         checkout_url: session.url, note: 'Redirecting you to secure payment…',

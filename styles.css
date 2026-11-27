@@ -55,6 +55,24 @@ header.site {
 .menu-links::-webkit-scrollbar { display: none; }
 .menu-links a { color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600; }
 .menu-links a:hover { color: var(--amber-dark); text-decoration: underline; }
+
+/* Category jump menu — chip row directly under the menu bar */
+.cat-menu { background: var(--bg); border-bottom: 1px solid var(--line); }
+.cat-chips { display: flex; gap: 8px; padding: 10px 22px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.cat-chips::-webkit-scrollbar { display: none; }
+.cat-chips a {
+  flex: 0 0 auto; color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+}
+.cat-chips a:hover { border-color: var(--amber-dark); color: var(--amber-dark); }
+
+/* Sale — 30% off storewide through Dec 25, 2026 */
+.sale-badge { display: inline-block; background: #c0392b; color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 8px; margin-right: 6px; vertical-align: middle; }
+.sale-price { color: #c0392b; }
+.was-price { color: var(--muted); font-size: 14px; font-weight: 400; }
+.totals .row.save span:last-child { color: #c0392b; font-weight: 700; }
+.hero-carousel figcaption a { color: #fff; text-decoration: none; }
+.hero-carousel figcaption a:hover { text-decoration: underline; }
 #shop, #eyecare, #faq, #lookup, .story { scroll-margin-top: 100px; }
 
 /* Hero — split: copy left, carousel right */

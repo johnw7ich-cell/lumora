@@ -39,11 +39,23 @@ export function validVariant(category, variant) {
   return opts.includes(String(variant || '').trim());
 }
 
+// --- Sale: 30% off storewide through Dec 25, 2026 23:59 UTC ---
+// Same cutoff as the storefront (app.js SALE_END). After it, unitCents
+// returns the full price automatically. Base prices (usd_base in Supabase)
+// are never changed.
+export const SALE_FACTOR = 0.7;
+export const SALE_END = new Date('2026-12-25T23:59:59Z');
+export function saleActive() { return Date.now() <= SALE_END.getTime(); }
+
 // Shop charm-pricing rule, applied server-side so browser prices are never trusted.
-export function unitCents(usdBase, currency) {
+export function origUnitCents(usdBase, currency) {
   const rate = RATES[currency] ?? 1;
   const unit = Math.floor(usdBase * rate) + 0.99;
   return Math.round(unit * 100);
+}
+export function unitCents(usdBase, currency) {
+  const full = origUnitCents(usdBase, currency);
+  return saleActive() ? Math.round(full * SALE_FACTOR) : full;
 }
 
 export function json(data, status = 200) {
