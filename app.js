@@ -104,7 +104,7 @@ const CAT_STORY = {
   downlight: { slogan: 'Focused light. Almost no glare.', img: 'images/story-downlights.jpg', alt: 'A family living room lit by warm downlights' },
   bulbs: { slogan: 'Swap a bulb. Change the room.', img: 'images/story-bulbs.jpg', alt: 'A woman changing a bulb in a bedroom lamp' },
   strip: { slogan: '16 million colours.', img: 'images/story-strips.jpg', alt: 'A TV wall glowing with RGB strips' },
-  tube: { slogan: 'Bright light for big spaces.', img: 'images/story-tubes.jpg', alt: 'A bright workshop lit by tube lights' },
+  tube: { slogan: 'Bright light for big spaces.', img: 'images/hero-retail.jpg', alt: 'A lighting showroom with customers browsing' },
   sensor: { slogan: 'Light where you step.', img: 'images/story-sensor.jpg', alt: 'A warm hallway lighting up as someone walks in' },
   cables: { slogan: 'Fast charging for every day.', img: 'images/story-cables.jpg', alt: 'A phone and laptop charging at a modern desk' },
   plug: { slogan: 'Your sockets, now smart.', img: 'images/story-plugs.jpg', alt: 'Switching on a lamp from a phone app' },
