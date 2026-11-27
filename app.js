@@ -101,14 +101,14 @@ const CAT_LABELS = {
 // or the category's real product photo). No new claims, prices or certs.
 const CAT_STORY = {
   ceiling: { slogan: 'One light. The whole room.', img: 'images/hero-living-room.jpg', alt: 'A living room lit by a ceiling light' },
-  downlight: { slogan: 'Focused light. Almost no glare.', img: 'images/products/cob-downlight.jpg', alt: 'A recessed COB downlight' },
-  bulbs: { slogan: 'Swap a bulb. Change the room.', img: 'images/products/gu10-bulbs-10.jpg', alt: 'Ten GU10 LED bulbs' },
-  strip: { slogan: '16 million colours.', img: 'images/products/rgb-strip.jpg', alt: 'Smart RGB LED strip reel with remote' },
-  tube: { slogan: 'Bright light for big spaces.', img: 'images/products/t8-tube.jpg', alt: 'T8 LED tube lights' },
-  sensor: { slogan: 'Light where you step.', img: 'images/products/sensor-cabinet-light.jpg', alt: 'A motion sensor cabinet light under a shelf' },
-  cables: { slogan: 'Fast charging for every day.', img: 'images/products/usbc-60w-pd.jpg', alt: 'A braided 60W USB-C cable' },
-  plug: { slogan: 'Your sockets, now smart.', img: 'images/products/sonoff-s60-uk.jpg', alt: 'SONOFF S60 UK smart plug' },
-  power: { slogan: 'One lead. The whole desk.', img: 'images/products/uk-strip-5gang.jpg', alt: 'UK extension lead with five sockets' },
+  downlight: { slogan: 'Focused light. Almost no glare.', img: 'images/story-downlights.jpg', alt: 'A family living room lit by warm downlights' },
+  bulbs: { slogan: 'Swap a bulb. Change the room.', img: 'images/story-bulbs.jpg', alt: 'A woman changing a bulb in a bedroom lamp' },
+  strip: { slogan: '16 million colours.', img: 'images/story-strips.jpg', alt: 'A TV wall glowing with RGB strips' },
+  tube: { slogan: 'Bright light for big spaces.', img: 'images/story-tubes.jpg', alt: 'A bright workshop lit by tube lights' },
+  sensor: { slogan: 'Light where you step.', img: 'images/story-sensor.jpg', alt: 'A warm hallway lighting up as someone walks in' },
+  cables: { slogan: 'Fast charging for every day.', img: 'images/story-cables.jpg', alt: 'A phone and laptop charging at a modern desk' },
+  plug: { slogan: 'Your sockets, now smart.', img: 'images/story-plugs.jpg', alt: 'Switching on a lamp from a phone app' },
+  power: { slogan: 'One lead. The whole desk.', img: 'images/story-power.jpg', alt: 'A tidy desk with a power strip underneath' },
 };
 
 function priceCents(usd, currency) {
