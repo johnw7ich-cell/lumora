@@ -58,7 +58,7 @@ header.site {
 .menu-links a:hover { color: var(--amber-dark); text-decoration: underline; }
 
 /* "All products" jump menu — one dropdown holding every product */
-.menu-drop { position: relative; flex: 0 0 auto; display: flex; align-items: center; padding-right: 22px; }
+.menu-drop { position: relative; flex: 0 0 auto; display: flex; align-items: center; padding: 0 22px 0 14px; margin-left: 6px; border-left: 1px solid var(--line); background: var(--bg); }
 .menu-drop-btn {
   background: none; border: 0; cursor: pointer; color: var(--ink); font: inherit;
   font-size: 14.5px; font-weight: 600; padding: 10px 0; white-space: nowrap;
