@@ -199,9 +199,9 @@ function renderProducts() {
       <div class="grid">${items.map(p => {
       const blocked = isBlocked(p);
       return `<article class="card">
-      <a class="pdp-link" href="/product.html?sku=${p.sku}"><div class="art"><img src="/${p.img}" alt="${p.name}" loading="lazy"></div></a>
+      <a class="pdp-link" href="/product?sku=${p.sku}"><div class="art"><img src="/${p.img}" alt="${p.name}" loading="lazy"></div></a>
       <div class="tag">${CAT_LABELS[p.cat]}</div>
-      <h3><a class="pdp-link" href="/product.html?sku=${p.sku}">${p.name}</a></h3>
+      <h3><a class="pdp-link" href="/product?sku=${p.sku}">${p.name}</a></h3>
       <p class="blurb">${p.blurb}</p>
       <div class="spec">${p.spec}</div>
       <div class="price">${money(priceCents(p.usd, currency()), currency())}</div>
@@ -228,7 +228,7 @@ function renderProducts() {
   initReveals();
 }
 
-// --- Product detail page (product.html?sku=...) ---
+// --- Product detail page (product?sku=...) ---
 // Renders from the same PRODUCTS array as the grid — one source of truth
 // for price, spec, variants and region rules. No second product list.
 const EYE_CATS = ['ceiling', 'downlight', 'bulbs', 'strip', 'tube', 'sensor'];
@@ -276,9 +276,9 @@ function renderPDP() {
     </div>
     ${related.length ? `<section class="pdp-related"><h2>More ${CAT_LABELS[p.cat].toLowerCase()}</h2>
       <div class="grid">${related.map(r => `<article class="card">
-        <a class="pdp-link" href="/product.html?sku=${r.sku}"><div class="art"><img src="/${r.img}" alt="${r.name}" loading="lazy"></div></a>
+        <a class="pdp-link" href="/product?sku=${r.sku}"><div class="art"><img src="/${r.img}" alt="${r.name}" loading="lazy"></div></a>
         <div class="tag">${CAT_LABELS[r.cat]}</div>
-        <h3><a class="pdp-link" href="/product.html?sku=${r.sku}">${r.name}</a></h3>
+        <h3><a class="pdp-link" href="/product?sku=${r.sku}">${r.name}</a></h3>
         <div class="price">${money(priceCents(r.usd, currency()), currency())}</div>
       </article>`).join('')}</div></section>` : ''}`;
   host.querySelectorAll('#pdp-variants button').forEach(b => {
