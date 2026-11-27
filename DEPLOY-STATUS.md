@@ -1,4 +1,4 @@
-# Lumora LED — deploy status (2026-11-28 ~01:36 CST)
+# Lumora LED — deploy status (2026-11-28 ~01:51 CST)
 
 ## Live and verified
 - Repo: https://github.com/johnw7ich-cell/lumora — main @ ccb32ac (neo hero + FAQ bot)
@@ -9,6 +9,38 @@
 - POST /api/order-status {} → 400 "Order number and email are required" (endpoint live; Supabase still unconfigured)
 - app.js / styles.css: HTTP 200
 - NOTE: an interim deploy (commit e0ffe33, cosy hero set) went live ~01:31 and was superseded ~01:36 by the neo deploy (ccb32ac). Cosy image bytes survive only in that commit's git history — they are NOT in the current deploy.
+
+## What changed 2026-11-28 01:41–01:51 (user: "real product??" + 5 expansion categories)
+- **Real product photos, not icons.** All 8 launch products + 16 new products now
+  show a real photo downloaded from the verified AliExpress listing's main
+  image (hosted in the repo under images/products/, never hotlinked). Every
+  photo was viewed and checked against the product it represents. Full source
+  list in `~/workspace/lumora-photo-sources.md`.
+- **5 expansion categories added (24 products total):** LED bulbs (E27 4-pack,
+  E27/B22/E14 10-pack, wide-voltage corn bulb), USB-C cables x4 (60W PD,
+  Baseus 100W, braided 2.4A, right-angle 120W 6A), sensor lights x5 (cabinet,
+  night light, PIR strip, bar light, Type-C 2-pack), smart plugs x3 (Tuya
+  WiFi 16A, Tuya Zigbee 20A, SONOFF S60 UK), power strips x1 (UK 5-gang
+  surge, Melery). No Lightning cables, no US strips/plugs (held — see below).
+- **Per-product availability.** The old "US blocked for everything" rule is
+  now per product: sensor lights + USB-C cables are ALL markets (low-voltage
+  USB accessories, no mains UL/ETL applies); mains products stay UK/IE only
+  until UL/ETL verified; the UK strip is UK only. The storefront disables
+  add-to-cart per product and the checkout API enforces the same rule
+  server-side via products.us_ok (functions/api/checkout.js:92).
+- **Held back, reported:** (1) UK 6-way strip — no verified UK-only 6-way
+  retail listing with a fetchable photo; candidates were universal-socket
+  types (must not sell) or B2B LDNIO. (2) GU10 10-pack from the expansion
+  list is the same product as the existing lumora-gu10-bulbs-10 — not
+  duplicated. (3) Corn bulb is UK/IE only for now (mains E26, UL/ETL not
+  verified) even though the E26 variant is listed. (4) T8 photo shows a
+  T5/T8 tube bar (closest verified AliExpress listing) rather than a bare
+  G13 retrofit tube. (5) Right-angle cable is listed as 120W 6A (as the
+  listing shows), not 66W. (6) The 5-gang strip photo shows the 5-gang
+  variant of the Melery listing; product named 5-gang to match.
+- Prices: all 16 new products are DRAFTS (AliExpress cost × ~2.75, .99
+  endings) in app.js + supabase/seed.sql — Joh to confirm, same as the
+  original 8.
 
 ## What changed 2026-11-28 01:32–01:36 (user's update)
 - Hero images swapped to the neo-modern set (same 4 scenes, airy modern architecture); cosy files deleted from the working tree.

@@ -13,39 +13,88 @@ const FREE_SHIP_THRESHOLD = { GBP: 3000, EUR: 3500, USD: 7500 };
 const FLAT_SHIPPING = { GBP: 499, EUR: 599, USD: 999 };
 
 const PRODUCTS = [
-  { sku: 'lumora-ceiling-round-18w', name: 'Round LED Ceiling Light 18W', cat: 'ceiling', usd: 19.99, cct: ['3000K', '4000K', '6000K'], icon: 'disc',
+  { sku: 'lumora-ceiling-round-18w', name: 'Round LED Ceiling Light 18W', cat: 'ceiling', usd: 19.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/round-ceiling-light.jpg', avail: 'UKIE',
     blurb: 'The everyday ceiling light. Slim round flush-mount disc with an even, glare-free glow.',
     spec: '1,440 lm · AC 85–265V · 25,000 h · aluminium + acrylic' },
-  { sku: 'lumora-ceiling-square-24w', name: 'Ultra-Thin Square LED Panel 24W', cat: 'ceiling', usd: 29.99, cct: ['3000K', '4000K', '6000K'], icon: 'panel',
+  { sku: 'lumora-ceiling-square-24w', name: 'Ultra-Thin Square LED Panel 24W', cat: 'ceiling', usd: 29.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/square-panel.jpg', avail: 'UKIE',
     blurb: 'Ultra-thin square panel for living rooms, kitchens and bedrooms. Clean edge, soft light.',
     spec: '1,920 lm · AC 85–265V · 25,000 h · ultra-thin 12 mm' },
-  { sku: 'lumora-cob-downlight-1', name: 'COB Downlight, single', cat: 'downlight', usd: 16.99, cct: ['3000K', '4000K', '6000K'], icon: 'down',
+  { sku: 'lumora-cob-downlight-1', name: 'COB Downlight, single', cat: 'downlight', usd: 16.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/cob-downlight.jpg', avail: 'UKIE',
     blurb: 'One recessed COB spotlight with a deep baffle — focused light, almost no glare.',
     spec: '8W · GU10 · anti-glare · 36° beam · cut-out 55–68 mm' },
-  { sku: 'lumora-cob-downlight-10', name: 'COB Downlight, 10-pack', cat: 'downlight', usd: 59.99, cct: ['3000K', '4000K', '6000K'], icon: 'down',
+  { sku: 'lumora-cob-downlight-10', name: 'COB Downlight, 10-pack', cat: 'downlight', usd: 59.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/cob-downlight.jpg', avail: 'UKIE',
     blurb: 'Ten recessed COB spotlights — enough for a whole room or hallway in one box.',
     spec: '8W each · GU10 · anti-glare · 36° beam · cut-out 55–68 mm' },
-  { sku: 'lumora-gu10-bulbs-10', name: 'GU10 LED Bulbs, 10-pack', cat: 'bulbs', usd: 9.99, cct: ['3000K', '4000K', '6000K'], icon: 'bulb',
+  { sku: 'lumora-gu10-bulbs-10', name: 'GU10 LED Bulbs, 10-pack', cat: 'bulbs', usd: 9.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/gu10-bulbs-10.jpg', avail: 'UKIE',
     blurb: 'Ten replacement GU10 bulbs. Swap them into any GU10 fitting in seconds.',
     spec: '5W each · 400 lm · GU10 · 15,000 h' },
-  { sku: 'lumora-rgb-strip-5m', name: 'Smart RGB LED Strip 5m', cat: 'strip', usd: 24.99, cct: ['RGB'], icon: 'strip',
+  { sku: 'lumora-e27-bulbs-4', name: 'E27 LED Bulbs, 4-pack', cat: 'bulbs', usd: 2.99, cct: ['3000K', '4000K', '6500K'], img: 'images/products/e27-bulbs-4.jpg', avail: 'UKIE',
+    blurb: 'Four dimmable E27 bulbs — the everyday screw-in replacement for lamps and ceiling fittings.',
+    spec: '10–20W · E27 · AC 220–240V · dimmable' },
+  { sku: 'lumora-e27-b22-e14-bulbs-10', name: 'E27 / B22 / E14 LED Bulbs, 10-pack', cat: 'bulbs', usd: 2.99, cct: ['3000K', '4000K', '6500K'], img: 'images/products/e27-b22-e14-bulbs-10.jpg', avail: 'UKIE',
+    blurb: 'Ten bulbs in your fitting — E27 screw, B22 bayonet or E14 small screw, one box covers the house.',
+    spec: '3–20W · E27 / B22 / E14 · AC 220V · 10 pcs' },
+  { sku: 'lumora-corn-bulb', name: 'LED Corn Bulb, wide voltage', cat: 'bulbs', usd: 2.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/corn-bulb.jpg', avail: 'UKIE',
+    blurb: 'A bright corn bulb for high ceilings and open fittings — E26/E27/B22 bases, wide voltage.',
+    spec: '12–100W sizes · E26 / E27 / B22 · AC 110–220V' },
+  { sku: 'lumora-rgb-strip-5m', name: 'Smart RGB LED Strip 5m', cat: 'strip', usd: 24.99, cct: ['RGB'], img: 'images/products/rgb-strip.jpg', avail: 'UKIE',
     blurb: 'WiFi smart strip with app control — 16 million colours for shelves, desks and TV backs.',
     spec: '5 m · 12V DC · cuttable every 5 cm · app + voice' },
-  { sku: 'lumora-t8-tube-2', name: 'T8 LED Tube 120cm, 2-pack', cat: 'tube', usd: 19.99, cct: ['4000K', '5000K', '6500K'], icon: 'tube',
+  { sku: 'lumora-t8-tube-2', name: 'T8 LED Tube 120cm, 2-pack', cat: 'tube', usd: 19.99, cct: ['4000K', '5000K', '6500K'], img: 'images/products/t8-tube.jpg', avail: 'UKIE',
     blurb: 'Two 120 cm LED tubes for garages, kitchens and workshops. Check your ballast type first.',
     spec: '18W each · G13 · Type A/B — see FAQ · 2,200 lm' },
-  { sku: 'lumora-t8-tube-10', name: 'T8 LED Tube 120cm, 10-pack', cat: 'tube', usd: 59.99, cct: ['4000K', '5000K', '6500K'], icon: 'tube',
+  { sku: 'lumora-t8-tube-10', name: 'T8 LED Tube 120cm, 10-pack', cat: 'tube', usd: 59.99, cct: ['4000K', '5000K', '6500K'], img: 'images/products/t8-tube.jpg', avail: 'UKIE',
     blurb: 'Ten 120 cm LED tubes — the bulk pack for a whole house, office or workshop.',
     spec: '18W each · G13 · Type A/B — see FAQ · 2,200 lm' },
+  { sku: 'lumora-sensor-cabinet', name: 'Motion Sensor Cabinet Light, USB', cat: 'sensor', usd: 4.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/sensor-cabinet-light.jpg', avail: 'ALL',
+    blurb: 'Ultra-thin motion-sensor bar for kitchens and wardrobes — lights up the moment you open the door.',
+    spec: 'USB rechargeable · 20–50 cm · 3 colour temps · no wiring' },
+  { sku: 'lumora-sensor-night', name: 'Motion Sensor Night Light, USB', cat: 'sensor', usd: 3.99, cct: ['Warm', 'White'], img: 'images/products/sensor-night-light.jpg', avail: 'ALL',
+    blurb: 'A round magnetic night light that switches on when you walk past — hallways, stairs, nurseries.',
+    spec: 'USB rechargeable · PIR motion sensor · magnetic mount' },
+  { sku: 'lumora-sensor-pir-strip', name: 'PIR Motion Sensor LED Strip, 5V USB', cat: 'sensor', usd: 3.99, cct: ['Warm', 'White'], img: 'images/products/sensor-pir-strip.jpg', avail: 'ALL',
+    blurb: 'A flexible COB strip with a motion-sensor control box — light where you step, dark when you leave.',
+    spec: '5V USB · 0.5–5 m · 320 LEDs/m · 3 modes · dimmable' },
+  { sku: 'lumora-sensor-bar', name: 'Motion Sensor Bar Light, USB', cat: 'sensor', usd: 14.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/sensor-bar-light.jpg', avail: 'ALL',
+    blurb: 'A long wireless bar light for wardrobes and kitchens — motion sensing, USB rechargeable, no wiring.',
+    spec: 'USB rechargeable · motion sensor · 3 colour temps' },
+  { sku: 'lumora-sensor-night-typec', name: 'Type-C Motion Night Light, 2-pack', cat: 'sensor', usd: 29.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/sensor-night-typec.jpg', avail: 'ALL',
+    blurb: 'Two slim Type-C rechargeable motion lights with 76 LEDs each — bright, even light for shelves and stairs.',
+    spec: 'Type-C rechargeable · 76 LEDs · PIR sensor · 2-pack' },
+  { sku: 'lumora-usbc-60w-pd', name: 'USB-C Cable 60W PD, braided', cat: 'cables', usd: 4.99, cct: ['1 m', '2 m', '3 m'], img: 'images/products/usbc-60w-pd.jpg', avail: 'ALL',
+    blurb: 'Braided USB-C to USB-C cable with 60W Power Delivery — fast-charges phones, tablets and laptops.',
+    spec: '60W PD · USB-C to USB-C · braided · metal case' },
+  { sku: 'lumora-usbc-baseus-100w', name: 'Baseus USB-C Cable 100W 5A', cat: 'cables', usd: 6.99, cct: ['1 m', '2 m'], img: 'images/products/usbc-baseus-100w.jpg', avail: 'ALL',
+    blurb: 'Baseus 100W 5A USB-C cable — the heavy-duty one for laptops and fast-charging phones.',
+    spec: '100W · 5A · USB-C to USB-C · braided' },
+  { sku: 'lumora-usbc-braided-24a', name: 'Braided USB-C Cable 2.4A', cat: 'cables', usd: 3.99, cct: ['1 m', '2 m', '3 m'], img: 'images/products/usbc-braided-24a.jpg', avail: 'ALL',
+    blurb: 'Colourful braided USB-A to USB-C cable — a tough everyday charger for phones and tablets.',
+    spec: '2.4A · USB-A to USB-C · nylon braided' },
+  { sku: 'lumora-usbc-rightangle-120w', name: 'Right-Angle USB-C Cable 120W 6A', cat: 'cables', usd: 5.99, cct: ['1 m', '2 m'], img: 'images/products/usbc-rightangle.jpg', avail: 'ALL',
+    blurb: 'A 90° right-angle USB-C cable — sits flat while you play or charge, no bent plug.',
+    spec: '120W · 6A · 90° right angle · braided' },
+  { sku: 'lumora-tuya-plug-16a', name: 'Tuya WiFi Smart Plug UK 16A', cat: 'plug', usd: 14.99, cct: ['Single'], img: 'images/products/tuya-plug-16a.jpg', avail: 'UKIE',
+    blurb: 'WiFi smart plug with energy metering — app, voice and timer control, works with Alexa and Google.',
+    spec: '16A · WiFi 2.4G · energy meter · Smart Life / Tuya' },
+  { sku: 'lumora-tuya-plug-20a', name: 'Tuya Zigbee Smart Plug UK 20A', cat: 'plug', usd: 10.99, cct: ['Single'], img: 'images/products/tuya-plug-20a.jpg', avail: 'UKIE',
+    blurb: 'Zigbee smart plug with power monitoring — for heavier loads, needs a Zigbee hub.',
+    spec: '20A · Zigbee · power monitor · Smart Life / Tuya' },
+  { sku: 'lumora-sonoff-s60-uk', name: 'SONOFF S60 UK Smart Plug 13A', cat: 'plug', usd: 15.99, cct: ['Single'], img: 'images/products/sonoff-s60-uk.jpg', avail: 'UKIE',
+    blurb: 'SONOFF S60 WiFi smart plug with power monitoring — eWeLink app, Alexa and Google Home.',
+    spec: '13A · WiFi · power monitor · overload protection' },
+  { sku: 'lumora-uk-strip-5gang', name: 'UK Extension Lead, 5-gang', cat: 'power', usd: 12.99, cct: ['2 m'], img: 'images/products/uk-strip-5gang.jpg', avail: 'UK',
+    blurb: 'Five UK sockets with individual switches and surge protection — one lead for the whole desk.',
+    spec: '13A · 5 × Type G · surge protected · 2 m lead · fused plug' },
 ];
 
-const ICONS = {
-  disc: '<svg viewBox="0 0 120 120" fill="none" stroke="#b45309" stroke-width="3"><ellipse cx="60" cy="60" rx="46" ry="46" fill="#fde68a" stroke="#f59e0b"/><ellipse cx="60" cy="60" rx="30" ry="30" fill="#fff7e6"/><circle cx="60" cy="60" r="10" fill="#f59e0b"/></svg>',
-  panel: '<svg viewBox="0 0 120 120" fill="none" stroke="#b45309" stroke-width="3"><rect x="18" y="26" width="84" height="68" rx="8" fill="#fde68a" stroke="#f59e0b"/><rect x="30" y="38" width="60" height="44" rx="4" fill="#fff7e6"/><line x1="60" y1="94" x2="60" y2="104" stroke="#f59e0b"/></svg>',
-  down: '<svg viewBox="0 0 120 120" fill="none" stroke="#b45309" stroke-width="3"><circle cx="60" cy="52" r="34" fill="#fde68a" stroke="#f59e0b"/><circle cx="60" cy="52" r="16" fill="#fff7e6"/><path d="M40 84 L80 84 M48 96 L72 96" stroke="#f59e0b"/></svg>',
-  bulb: '<svg viewBox="0 0 120 120" fill="none" stroke="#b45309" stroke-width="3"><path d="M60 14 a28 28 0 0 1 14 52 c-3 3-5 6-5 10 h-18 c0-4-2-7-5-10 A28 28 0 0 1 60 14z" fill="#fde68a" stroke="#f59e0b"/><path d="M52 82 h16 M54 92 h12 M56 102 h8" stroke="#f59e0b"/></svg>',
-  strip: '<svg viewBox="0 0 120 120" fill="none" stroke="#b45309" stroke-width="3"><path d="M16 78 C34 40 52 96 70 58 C82 34 96 44 104 30" stroke="#f59e0b" stroke-linecap="round"/><circle cx="16" cy="78" r="5" fill="#ef4444"/><circle cx="52" cy="86" r="5" fill="#22c55e"/><circle cx="88" cy="40" r="5" fill="#3b82f6"/></svg>',
-  tube: '<svg viewBox="0 0 120 120" fill="none" stroke="#b45309" stroke-width="3"><rect x="14" y="50" width="92" height="20" rx="10" fill="#fde68a" stroke="#f59e0b"/><rect x="22" y="56" width="76" height="8" rx="4" fill="#fff7e6"/><path d="M14 60 h-4 M110 60 h-4" stroke="#f59e0b"/></svg>',
+// avail: 'ALL' = UK + IE + US; 'UKIE' = UK + IE only (mains product, no UL/ETL yet);
+// 'UK' = UK only (UK-specific mains product, no UL/ETL yet). The checkout API
+// enforces the same rule server-side via products.us_ok.
+const CAT_ORDER = ['ceiling', 'downlight', 'bulbs', 'strip', 'tube', 'sensor', 'cables', 'plug', 'power'];
+const CAT_LABELS = {
+  ceiling: 'Ceiling lights', downlight: 'Downlights', bulbs: 'LED bulbs',
+  strip: 'LED strips', tube: 'T8 LED tubes', sensor: 'Sensor lights',
+  cables: 'Charging cables', plug: 'Smart plugs', power: 'Power strips',
 };
 
 function priceCents(usd, currency) {
@@ -89,22 +138,40 @@ function renderRegion() {
   renderCart();
 }
 
+function isBlocked(p) {
+  if (p.avail === 'UK') return region !== 'UK';
+  if (p.avail === 'UKIE') return region === 'US';
+  return false;
+}
+function blockedLabel(p) {
+  return region === 'US' ? 'US coming soon' : 'UK only';
+}
+function blockedNote(p) {
+  return region === 'US'
+    ? 'Not available in the US yet — UL/ETL listing pending.'
+    : 'UK only — not available in Ireland yet.';
+}
+
 function renderProducts() {
   const grid = $('#product-grid');
-  grid.innerHTML = PRODUCTS.map(p => {
-    const usBlocked = region === 'US'; // no product has verified UL/ETL yet
-    return `<article class="card">
-      <div class="art">${ICONS[p.icon]}</div>
-      <div class="tag">${p.cat}</div>
+  grid.innerHTML = CAT_ORDER.map(cat => {
+    const items = PRODUCTS.filter(p => p.cat === cat);
+    if (!items.length) return '';
+    return `<h3 class="cat-head">${CAT_LABELS[cat]}</h3><div class="grid">${items.map(p => {
+      const blocked = isBlocked(p);
+      return `<article class="card">
+      <div class="art"><img src="/${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="tag">${CAT_LABELS[p.cat]}</div>
       <h3>${p.name}</h3>
       <p class="blurb">${p.blurb}</p>
       <div class="spec">${p.spec}</div>
       <div class="price">${money(priceCents(p.usd, currency()), currency())}</div>
       <div class="variant-row" data-sku="${p.sku}">${p.cct.map((c, i) =>
         `<button data-variant="${c}" class="${i === 0 ? 'active' : ''}">${c}</button>`).join('')}</div>
-      <button class="add-btn" data-sku="${p.sku}" ${usBlocked ? 'disabled' : ''}>${usBlocked ? 'US coming soon' : 'Add to basket'}</button>
-      ${usBlocked ? '<div class="us-note">Not available in the US yet — UL/ETL listing pending.</div>' : ''}
+      <button class="add-btn" data-sku="${p.sku}" ${blocked ? 'disabled' : ''}>${blocked ? blockedLabel(p) : 'Add to basket'}</button>
+      ${blocked ? `<div class="us-note">${blockedNote(p)}</div>` : ''}
     </article>`;
+    }).join('')}</div>`;
   }).join('');
   grid.querySelectorAll('.variant-row button').forEach(b => {
     b.addEventListener('click', () => {
