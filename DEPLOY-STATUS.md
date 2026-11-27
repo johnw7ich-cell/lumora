@@ -10,7 +10,49 @@
 - app.js / styles.css: HTTP 200
 - NOTE: an interim deploy (commit e0ffe33, cosy hero set) went live ~01:31 and was superseded ~01:36 by the neo deploy (ccb32ac). Cosy image bytes survive only in that commit's git history — they are NOT in the current deploy.
 
-## What changed 2026-11-28 01:41–01:51 (user: "real product??" + 5 expansion categories)
+## What changed 2026-11-28 01:52–02:05 (user follow-up: Apple-style scroll layout)
+- **Apple-style scroll storytelling.** Hero carousel untouched at the top.
+  Below it, Eye &amp; Spectrum and each of the 9 product categories is now a
+  full-width story section: small eyebrow label, BIG bold slogan (clamp
+  34–60px, tight tracking), one large 16:9 image, then the product grid.
+  Slogans are one line each, taken from the site's own copy — no new claims,
+  prices or certifications. Images are all reused from the project (the 4
+  neo-modern hero images + real product photos); nothing new generated, no
+  hotlinks.
+- **Slogans:** Eye &amp; Spectrum "Easy on the eyes. Honest about the light."
+  (kids-studying image); Ceiling "One light. The whole room."
+  (living-room); Downlights "Focused light. Almost no glare."; Bulbs "Swap
+  a bulb. Change the room."; Strips "16 million colours."; Tubes "Bright
+  light for big spaces."; Sensor "Light where you step."; Cables "Fast
+  charging for every day."; Plugs "Your sockets, now smart."; Power "One
+  lead. The whole desk."
+- **Reveal:** IntersectionObserver fade + rise on each story section, large
+  images settle from a slight zoom (scale 1.05 → 1). Re-observed after every
+  re-render (region switch rebuilds the grid). prefers-reduced-motion =
+  everything visible immediately, no animation. No-JS / no-Observer fallback
+  = visible (never stuck hidden).
+- **Nothing removed or broken:** cart, checkout, FAQ bot, region switcher,
+  hero carousel, spectrum chart + CCT table, product grid + per-product
+  availability all unchanged in behaviour — layout/presentation only.
+- **DEPLOYED + VERIFIED LIVE 2026-11-28 ~02:05:** repo main @ 82d6315
+  (4 files), Cloudflare deploy OK (4 files, 32 already uploaded).
+  Homepage 200 (17,185B); live app.js contains CAT_STORY + initReveals;
+  live styles.css contains .slogan/.story-img/.reveal; live homepage
+  contains hero-carousel, botBtn/botPanel, cart-btn, drawer, "Easy on the
+  eyes"; GET /api/faq 200; all 4 hero images 200 with exact byte sizes.
+- **Headless render check (local copy of the deployed code, Chromium
+  headless-shell):** desktop 1440px + mobile 390px full-page screenshots
+  viewed. Hero, Eye &amp; Spectrum (slogan, image, 4 cards, chart, table),
+  all 9 category stories with slogans + large images + 24 product cards
+  with real photos, prices, CCT/length buttons and Add to basket all render
+  and settle at full opacity; mobile stacks single-column, slogans scale
+  down; delivery, FAQ, order lookup and footer render at both widths; FAQ
+  bot button visible. NOTE: the headless shell cannot reach the public
+  internet from this VM (proxy), so the screenshots are of the identical
+  local code served on localhost — the live site was verified separately by
+  curl (above). NOTE 2: the spectrum CCT table scrolls horizontally inside
+  its card at 390px — pre-existing (table was already that wide), not a
+  regression from this redesign.
 - **Real product photos, not icons.** All 8 launch products + 16 new products now
   show a real photo downloaded from the verified AliExpress listing's main
   image (hosted in the repo under images/products/, never hotlinked). Every
