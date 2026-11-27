@@ -15,7 +15,7 @@
 //   — never this response.
 import { sb, json, unitCents, validVariant, validEmail, shippingFor, orderNo } from './_lib.js';
 
-const SHOP_URL = 'https://lumora.pages.dev';
+const SHOP_URL = 'https://lumora-du0.pages.dev';
 
 async function stripePost(env, path, params) {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {

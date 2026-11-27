@@ -7,7 +7,7 @@ Functions + Supabase + Stripe Checkout.
 ## Stack
 
 - **GitHub**: `johnw7ich-cell/lumora` (branch `main`)
-- **Hosting**: Cloudflare Pages project `lumora` → `https://lumora.pages.dev`
+- **Hosting**: Cloudflare Pages project `lumora` → `https://lumora-du0.pages.dev`
 - **Database**: Supabase project `lumora` (to be created — see below)
 - **Payments**: Stripe hosted Checkout (live keys pending — see below)
 - **Domain**: NOT bound yet (user: domain later)
@@ -42,7 +42,7 @@ US: FREE over $75, otherwise $9.99. Delivery 10–15 days.
 
 ### 2. Stripe — live keys
 1. Stripe dashboard (live mode) → Developers → API keys → Secret key.
-2. Webhooks → Add endpoint: `https://lumora.pages.dev/api/stripe-webhook`,
+2. Webhooks → Add endpoint: `https://lumora-du0.pages.dev/api/stripe-webhook`,
    events `checkout.session.completed` + `checkout.session.expired` → note the
    signing secret (`whsec_...`).
 3. No test charges have been run. First live test must be a small real
@@ -67,8 +67,8 @@ python3 ~/workspace/lumora-stack/tools/deploy_lumora.py
 ```
 
 Runs wrangler from inside the site dir (functions/ only bundles from the
-site root). Then verify live: `curl https://lumora.pages.dev/` → 200 and
-the Lumora homepage; `curl -X POST https://lumora.pages.dev/api/checkout
+site root). Then verify live: `curl https://lumora-du0.pages.dev/` → 200 and
+the Lumora homepage; `curl -X POST https://lumora-du0.pages.dev/api/checkout
 -H 'content-type: application/json' -d '{}'` → 503 while unconfigured
 (checkout fail-closed proof), 400 once configured.
 

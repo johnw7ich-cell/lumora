@@ -18,7 +18,7 @@ import { sb, json } from './_lib.js';
 
 const TOLERANCE_SECONDS = 300; // Stripe's recommended 5-minute replay window
 const ADMIN_EMAILS = ['dennussio@gmail.com'];
-const SHOP_URL = 'https://lumora.pages.dev';
+const SHOP_URL = 'https://lumora-du0.pages.dev';
 const FROM_EMAIL = 'Lumora LED <hello@lumora-led.example>'; // TODO: replace with the verified Resend sender once the store email is set
 
 function hexToBytes(hex) {
