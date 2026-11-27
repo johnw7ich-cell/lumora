@@ -216,3 +216,9 @@
 - Ceiling story banner: hero-living-room.jpg → hero-restaurant.jpg (commit 4d00539). T8 tube story banner: story-tubes.jpg (workshop) → hero-retail.jpg (commit 233f601).
 - GitHub auto-deploy STALLED: both commits sat 4+ min with live site still serving old app.js (remote HEAD correct). Fixed by direct wrangler deploy from inside the site dir (deployment 36e95b6c) — live app.js then verified with both new images. Lesson recorded in ~/AGENTS.md: do not rely on git push alone; deploy direct + curl-verify.
 - 4 new hero images generated + verified (gaming room, livestreaming room, home office, kids playroom) — in repo, carousel update in progress (8 slides).
+
+## What changed 2026-11-28 02:12–02:14 (carousel 6 slides + menu bar)
+- CHANGE OF PLAN (user): carousel total 7 slides, not 8. Added ONLY gaming room + livestreaming room (commit 53f5212); home-office + kids-playroom images stay in the repo, unused for now. 6 slides live: Living room, Homework, Restaurant, Showroom, Gaming room, Livestreaming room.
+- Menu bar added above the hero (index.html + styles.css): Shop the range (#shop), Eye & Spectrum (#eyecare), se7enus pick (#cat-strip — new id on JS-rendered category sections in app.js, points at the Smart RGB Strip section), FAQ (#faq), Track order (#lookup). Cream background, minimal, horizontal scroll on mobile; header/region/basket untouched. scroll-margin-top 100px added so anchors land below the sticky header.
+- 7th slide (combined Black Friday & Christmas sale) NOT built — user has not confirmed the offer; no discount invented. Pending his offer details.
+- Deploy: git push 53f5212 + direct wrangler deploy (deployment 152fb441). Verified live: homepage 200, all 6 hero images in live index.html, gaming 200/527829B, livestream 200/526356B, menu bar + all 5 links present, /api/faq 200, live app.js ceiling = restaurant (stall fix confirmed live), cat- id present.
