@@ -25,22 +25,46 @@
   <div class="banner" id="banner" role="status"></div>
 
   <section class="hero">
-    <h1>Light that is easy on your eyes.</h1>
-    <p>Flicker-free LED ceiling lights, downlights, bulbs and tubes — picked for real rooms, with honest specs on every product.</p>
-    <a class="cta" href="#shop">Shop the range</a>
-    <div class="region-note" id="region-note"></div>
-    <div class="trustbar">
-      <span>✓ Flicker-free drivers</span>
-      <span>✓ CRI 90+ options</span>
-      <span>✓ 10–15 day delivery</span>
-      <span>✓ 30-day returns</span>
+    <div class="hero-copy">
+      <h1>Light that is easy on your eyes.</h1>
+      <p>Flicker-free LED ceiling lights, downlights, bulbs and tubes — picked for real rooms, with honest specs on every product.</p>
+      <a class="cta" href="#shop">Shop the range</a>
+      <div class="region-note" id="region-note"></div>
+      <div class="trustbar">
+        <span>✓ Flicker-free drivers</span>
+        <span>✓ CRI 90+ options</span>
+        <span>✓ 10–15 day delivery</span>
+        <span>✓ 30-day returns</span>
+      </div>
     </div>
-  </section>
-
-  <section id="shop">
-    <h2>Shop the range</h2>
-    <p class="sub">Prices in your region's currency. Pick a colour temperature on each product — warm for bedrooms, neutral for kitchens, cool for workspaces.</p>
-    <div class="grid" id="product-grid"></div>
+    <div class="hero-carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="Rooms lit by Lumora">
+      <div class="slides">
+        <figure class="slide active">
+          <img src="/images/hero-living-room.jpg" alt="Family relaxing on a sofa under warm cove lighting" loading="eager">
+          <figcaption>Living rooms — 2700K warm cove light, easy on the eyes after dark</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="/images/hero-kids-studying.jpg" alt="Two children doing homework at a desk under a warm LED lamp" loading="lazy">
+          <figcaption>Homework — 4000K neutral, CRI 90+, flicker-free for long reading</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="/images/hero-restaurant.jpg" alt="Diners under warm pendant lights in a restaurant" loading="lazy">
+          <figcaption>Restaurants — 2700K warm pendants, food and skin look their best</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="/images/hero-retail.jpg" alt="Shoppers browsing lights in a lighting showroom" loading="lazy">
+          <figcaption>Shops &amp; showrooms — 4000K neutral, true colours that sell</figcaption>
+        </figure>
+      </div>
+      <button class="car-btn prev" type="button" aria-label="Previous photo">‹</button>
+      <button class="car-btn next" type="button" aria-label="Next photo">›</button>
+      <div class="dots" role="tablist" aria-label="Choose photo">
+        <button class="dot active" type="button" role="tab" aria-label="Living room" aria-selected="true"></button>
+        <button class="dot" type="button" role="tab" aria-label="Homework" aria-selected="false"></button>
+        <button class="dot" type="button" role="tab" aria-label="Restaurant" aria-selected="false"></button>
+        <button class="dot" type="button" role="tab" aria-label="Showroom" aria-selected="false"></button>
+      </div>
+    </div>
   </section>
 
   <section id="eyecare">
@@ -65,7 +89,56 @@
       </div>
     </div>
     <div class="specbox">
-      <h3 style="margin:0 0 8px;">Colour temperature &amp; spectrum</h3>
+      <h3 style="margin:0 0 4px;">The spectrum, side by side: 2700K vs 4000K vs 6000K</h3>
+      <p style="margin:0 0 10px;font-size:14px;color:var(--muted);">Same LED family, three colour temperatures. The warmer the light, the smaller the blue peak and the stronger the warm red end; the cooler the light, the bigger the blue peak and the flatter, bluer the balance. Illustrative curves — a supplier's measured spectral report (SPD) is the document that counts for a specific product.</p>
+      <svg class="spectrum-chart" viewBox="0 0 720 300" role="img" aria-label="Illustrative spectrum curves for 2700K, 4000K and 6000K LEDs from 380 to 780 nanometres">
+        <defs>
+          <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7b5cff"/><stop offset=".18" stop-color="#3b82f6"/>
+            <stop offset=".38" stop-color="#22c55e"/><stop offset=".58" stop-color="#eab308"/>
+            <stop offset=".78" stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/>
+          </linearGradient>
+        </defs>
+        <!-- plot: x 60..700 maps 380..780nm, y 20..210 -->
+        <g stroke="#eadfce" stroke-width="1">
+          <line x1="60" y1="210" x2="700" y2="210"/>
+          <line x1="60" y1="20" x2="60" y2="210"/>
+        </g>
+        <!-- 6000K daylight: tallest blue peak -->
+        <path d="M60,205 C90,198 140,80 172,56 C196,40 216,120 252,148 C292,172 330,148 380,142 C450,134 520,142 572,166 C620,190 670,200 700,205 L700,210 L60,210 Z" fill="#7c6cf0" fill-opacity=".10"/>
+        <path d="M60,205 C90,198 140,80 172,56 C196,40 216,120 252,148 C292,172 330,148 380,142 C450,134 520,142 572,166 C620,190 670,200 700,205" fill="none" stroke="#7c6cf0" stroke-width="2.5"/>
+        <!-- 4000K neutral: medium blue peak, balanced -->
+        <path d="M60,205 C90,200 140,110 172,88 C196,74 216,132 252,156 C292,176 330,138 380,128 C450,116 520,128 572,156 C620,184 670,198 700,205 L700,210 L60,210 Z" fill="#38b6d3" fill-opacity=".10"/>
+        <path d="M60,205 C90,200 140,110 172,88 C196,74 216,132 252,156 C292,176 330,138 380,128 C450,116 520,128 572,156 C620,184 670,198 700,205" fill="none" stroke="#38b6d3" stroke-width="2.5"/>
+        <!-- 2700K warm: lowest blue peak, strongest red hump -->
+        <path d="M60,205 C90,202 140,150 172,128 C196,114 216,146 252,162 C292,180 330,108 380,88 C450,66 520,92 572,138 C620,176 670,196 700,205 L700,210 L60,210 Z" fill="#f59e0b" fill-opacity=".12"/>
+        <path d="M60,205 C90,202 140,150 172,128 C196,114 216,146 252,162 C292,180 330,108 380,88 C450,66 520,92 572,138 C620,176 670,196 700,205" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+        <!-- rainbow wavelength bar -->
+        <rect x="60" y="222" width="640" height="12" rx="6" fill="url(#rainbow)"/>
+        <!-- x-axis ticks + short labels (words live in the legend, not on the axis) -->
+        <g font-size="13" fill="#6f6459" text-anchor="middle">
+          <line x1="60" y1="210" x2="60" y2="216" stroke="#6f6459"/>
+          <line x1="172" y1="210" x2="172" y2="216" stroke="#6f6459"/>
+          <line x1="332" y1="210" x2="332" y2="216" stroke="#6f6459"/>
+          <line x1="492" y1="210" x2="492" y2="216" stroke="#6f6459"/>
+          <line x1="700" y1="210" x2="700" y2="216" stroke="#6f6459"/>
+          <text x="60" y="256">380nm</text>
+          <text x="172" y="256">450nm</text>
+          <text x="332" y="256">550nm</text>
+          <text x="492" y="256">650nm</text>
+        </g>
+        <text x="700" y="256" font-size="13" fill="#6f6459" text-anchor="end">780nm</text>
+        <g font-size="12.5" fill="#6f6459" text-anchor="middle">
+          <text x="172" y="272">blue peak</text>
+          <text x="332" y="272">green</text>
+          <text x="492" y="272">red</text>
+        </g>
+      </svg>
+      <div class="chart-legend">
+        <span><i style="background:#f59e0b"></i><b>2700K Warm</b> — lowest blue peak, strongest reds</span>
+        <span><i style="background:#38b6d3"></i><b>4000K Neutral</b> — balanced all-rounder</span>
+        <span><i style="background:#7c6cf0"></i><b>6000K Daylight</b> — highest blue peak, crispest contrast</span>
+      </div>
       <table>
         <tr><th>Colour temp</th><th>Spectrum character</th><th>Blue content</th><th>Best rooms</th></tr>
         <tr><td><b>2700K</b> warm white</td><td>Strong warm reds, gentle blues</td><td>Low</td><td>Bedroom, living room</td></tr>
@@ -80,6 +153,12 @@
         <li><b>Kids' rooms:</b> 3000K, flicker-free, and a low-glare diffuser — never a bare cool-white tube.</li>
       </ul>
     </div>
+  </section>
+
+  <section id="shop">
+    <h2>Shop the range</h2>
+    <p class="sub">Prices in your region's currency. Pick a colour temperature on each product — warm for bedrooms, neutral for kitchens, cool for workspaces.</p>
+    <div class="grid" id="product-grid"></div>
   </section>
 
   <section id="delivery">

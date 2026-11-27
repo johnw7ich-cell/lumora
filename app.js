@@ -178,6 +178,35 @@ function renderCart() {
   });
 }
 
+// --- Hero carousel: auto-rotate ~5s, pause on hover, dots + arrows ---
+function initCarousel() {
+  const car = $('#hero-carousel');
+  if (!car) return;
+  const slides = [...car.querySelectorAll('.slide')];
+  const dots = [...car.querySelectorAll('.dot')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let idx = 0, timer = null;
+  function go(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === idx);
+      d.setAttribute('aria-selected', String(i === idx));
+    });
+  }
+  function start() {
+    stop();
+    if (!reduceMotion) timer = setInterval(() => go(idx + 1), 5000);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  car.querySelector('.prev').addEventListener('click', () => { go(idx - 1); start(); });
+  car.querySelector('.next').addEventListener('click', () => { go(idx + 1); start(); });
+  dots.forEach((d, i) => d.addEventListener('click', () => { go(i); start(); }));
+  car.addEventListener('mouseenter', stop);
+  car.addEventListener('mouseleave', start);
+  start();
+}
+
 let toastTimer = null;
 function showToast(msg) {
   const t = $('#toast');
@@ -258,6 +287,7 @@ async function lookupOrder(e) {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderRegion();
+  initCarousel();
   $$('.region button').forEach(b => b.addEventListener('click', () => {
     region = b.dataset.region;
     localStorage.setItem('lumora-region', region);
