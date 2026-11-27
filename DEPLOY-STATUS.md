@@ -206,3 +206,13 @@
   app.js serves 200). Verify in a browser before announcing the store.
 - Project subdomain is `lumora-du0.pages.dev`, not `lumora.pages.dev`
   (Cloudflare assigned the suffix); code and docs use the real URL.
+
+## What changed 2026-11-28 01:59–02:07 (photos + categories + Apple layout + PDPs + story banners)
+- Real product photos on all 8 launch products (AliExpress listing photos, images/products/); 5 expansion categories added (24 products total); Apple-style scroll layout with big slogans + story banners; PDPs live at /product?sku=<sku> (product.html + app.js JS render, all 24 SKUs, card photo/name link to PDP, Add to basket stays on card). Deploys 283eede, 82d6315, f5fd976.
+- Story banners swapped to scenario images (deploy f5fd976): ceiling living-room, downlights family room, bulbs bedroom, strips TV wall, tubes workshop, sensor hallway, cables desk, plugs app, power desk — all 200 live, exact byte sizes verified.
+- PDP caveat: PDP renders client-side via app.js (product name NOT in static HTML); browser render check still outstanding, same as cart.
+
+## What changed 2026-11-28 02:08–02:11 (ceiling + tube story swaps, deploy stall)
+- Ceiling story banner: hero-living-room.jpg → hero-restaurant.jpg (commit 4d00539). T8 tube story banner: story-tubes.jpg (workshop) → hero-retail.jpg (commit 233f601).
+- GitHub auto-deploy STALLED: both commits sat 4+ min with live site still serving old app.js (remote HEAD correct). Fixed by direct wrangler deploy from inside the site dir (deployment 36e95b6c) — live app.js then verified with both new images. Lesson recorded in ~/AGENTS.md: do not rely on git push alone; deploy direct + curl-verify.
+- 4 new hero images generated + verified (gaming room, livestreaming room, home office, kids playroom) — in repo, carousel update in progress (8 slides).
