@@ -4,6 +4,34 @@
 - Repo: https://github.com/johnw7ich-cell/lumora — main @ 973841f (PDPs)
 - Cloudflare Pages project `lumora` (dennussio's account, id 477fc1a9…) — https://lumora-du0.pages.dev
 
+## What changed 2026-11-28 02:05–02:10 (user follow-up: story banners)
+- **Category story banners swapped from raw AliExpress product photos
+  (supplier text baked in, e.g. "GU10 10PCS") to scenario/lifestyle images**
+  in the same neo-modern style as the hero images — no text in any of them,
+  people in the scene. All 9 categories now have a scenario banner:
+  Ceiling keeps hero-living-room.jpg; Downlights story-downlights.jpg
+  (family living room, warm downlights); Bulbs story-bulbs.jpg (woman
+  changing a bulb in a bedroom lamp); Strips story-strips.jpg (TV wall with
+  RGB strips); Tubes story-tubes.jpg (bright workshop); Sensor
+  story-sensor.jpg (warm hallway at night, person walking in); Cables
+  story-cables.jpg (phone + laptop charging at a modern desk, braided cable
+  visible); Plugs story-plugs.jpg (woman tapping a phone app, smart plug in
+  wall socket); Power story-power.jpg (tidy desk in a lighting showroom,
+  power strip under the desk, laptop + lamp plugged in).
+- **Eye & Spectrum keeps its kids-studying image. Product CARD photos stay
+  the real AliExpress photos** — only the big story banners changed.
+- The 4 new images (sensor/cables/plugs/power) were generated and viewed
+  before use — no text, correct scenes. All 8 story files renamed to clean
+  names (story-*.jpg); the long media-generation-* names and their .json
+  sidecars are removed from the working tree (the .json files survive only
+  in git history from commit 5cb348f — the push tool cannot delete remote
+  files; harmless metadata).
+- **DEPLOYED + VERIFIED LIVE 2026-11-28 ~02:10:** repo main @ f5fd976,
+  Cloudflare deploy OK. Homepage 200; all 8 story images 200 with EXACT
+  byte sizes matching the repo files (downlights 428039, bulbs 533543,
+  strips 499084, tubes 611403, sensor 374096, cables 514886, plugs 445494,
+  power 515817); live app.js references all 8 story images.
+
 ## What changed 2026-11-28 02:00–02:05 (user: "pdp??")
 - **Product detail pages (PDPs) for all 24 products.** Single template
   `product.html` + `renderPDP()` in app.js, rendering from the same PRODUCTS
