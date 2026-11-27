@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>se7enus picks — Lumora LED</title>
+<title>Se7enus picks — Top 10 smart gadgets</title>
 <meta name="description" content="se7enus picks — the Top 10 smart gadgets this week from TikTok @se7enus. One pick sells here on Lumora; the rest link out to where you can buy them.">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
@@ -18,12 +18,22 @@
 /* se7enus subdomain variant: same layout/logo, light blue background */
 body.se7enus-blue { --bg: #e2eefb; }
 body.se7enus-blue header.site { background: rgba(226, 238, 251, .95); }
+/* Top 10 carousel: horizontal scroll-snap track with arrows + dots */
+.picks-top10 .carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 4px 2px 12px; }
+.picks-top10 .carousel::-webkit-scrollbar { display: none; }
+.picks-top10 .carousel .card { flex: 0 0 78%; scroll-snap-align: start; }
+@media (min-width: 720px) { .picks-top10 .carousel .card { flex-basis: calc((100% - 32px) / 3); } }
+.carousel-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+.carousel-nav > button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.carousel-nav .dots { display: flex; gap: 6px; }
+.carousel-nav .dots button { width: 8px; height: 8px; padding: 0; border: none; border-radius: 50%; background: var(--line); cursor: pointer; }
+.carousel-nav .dots button.active { background: var(--ink); }
 </style>
 </head>
 <body class="se7enus-blue">
 <header class="site">
   <div class="wrap header-inner">
-    <a class="brand" href="/">Lumora <span>LED</span></a>
+    <a class="brand" href="/se7enus.html">Se<span>7</span>enus</a>
     <nav class="region" aria-label="Region">
       <button data-region="UK">🇬🇧 UK</button>
       <button data-region="IE">🇮🇪 Ireland</button>
@@ -36,9 +46,9 @@ body.se7enus-blue header.site { background: rgba(226, 238, 251, .95); }
 <nav class="menu-bar" aria-label="Store sections">
   <div class="wrap menu-bar-inner">
     <div class="menu-links">
+      <a href="/">Lumora LED</a>
       <a href="/#shop">Shop the range</a>
       <a href="/#eyecare">Eye &amp; Spectrum</a>
-      <a href="/se7enus.html">se7enus pick</a>
       <a href="/#faq">FAQ</a>
       <a href="/#lookup">Track order</a>
     </div>
@@ -84,7 +94,7 @@ body.se7enus-blue header.site { background: rgba(226, 238, 251, .95); }
   <section class="picks-top10">
     <h2>Top 10 smart gadgets this week</h2>
     <p class="sub">Ranked 1–10 by the @se7enus crew. Prices as listed 11 Nov 2026 — check before buying.</p>
-    <div class="grid">
+    <div class="carousel" id="top10-carousel">
       <article class="card">
         <div class="art"><img src="/images/se7enus-01-galaxy.jpg" alt="Galaxy Projector" loading="lazy"></div>
         <div class="tag"><span class="rank-num">#1</span> · Smart gadget</div>
@@ -165,6 +175,11 @@ body.se7enus-blue header.site { background: rgba(226, 238, 251, .95); }
         <div class="price">$12.95 <small>as listed 11 Nov 2026</small></div>
         <a class="buy-btn" href="https://www.amazon.com/dp/B000C17IAM?tag=rainingbubbletea-20" target="_blank" rel="sponsored nofollow noopener">Buy on Amazon →</a>
       </article>
+    </div>
+    <div class="carousel-nav">
+      <button id="car-prev" type="button" aria-label="Previous products">‹</button>
+      <div class="dots" id="car-dots"></div>
+      <button id="car-next" type="button" aria-label="Next products">›</button>
     </div>
   </section>
 </main>
@@ -277,6 +292,28 @@ document.addEventListener('DOMContentLoaded', function () {
   if (addBtn) addBtn.addEventListener('click', function () {
     if (window.addToCart) window.addToCart('lumora-rgb-strip-5m', 'RGB');
   });
+  // Top 10 carousel: arrows + dots over the scroll-snap track.
+  var car = document.getElementById('top10-carousel');
+  var dotsWrap = document.getElementById('car-dots');
+  if (car && dotsWrap) {
+    var cards = car.querySelectorAll('.card');
+    cards.forEach(function (c, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Go to product ' + (i + 1));
+      d.addEventListener('click', function () { c.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); });
+      dotsWrap.appendChild(d);
+    });
+    var dots = dotsWrap.querySelectorAll('button');
+    function cardStep() { var c = cards[0]; return c ? c.getBoundingClientRect().width + 16 : 300; }
+    function paintDots() { var i = Math.round(car.scrollLeft / cardStep()); dots.forEach(function (d, j) { d.classList.toggle('active', j === i); }); }
+    car.addEventListener('scroll', paintDots, { passive: true });
+    var prev = document.getElementById('car-prev');
+    var next = document.getElementById('car-next');
+    if (prev) prev.addEventListener('click', function () { car.scrollBy({ left: -cardStep(), behavior: 'smooth' }); });
+    if (next) next.addEventListener('click', function () { car.scrollBy({ left: cardStep(), behavior: 'smooth' }); });
+    paintDots();
+  }
 });
 </script>
 </body>
