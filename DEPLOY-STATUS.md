@@ -1,8 +1,61 @@
-# Lumora LED — deploy status (2026-11-28 ~01:51 CST)
+# Lumora LED — deploy status (2026-11-28 ~02:05 CST)
 
 ## Live and verified
-- Repo: https://github.com/johnw7ich-cell/lumora — main @ ccb32ac (neo hero + FAQ bot)
+- Repo: https://github.com/johnw7ich-cell/lumora — main @ 973841f (PDPs)
 - Cloudflare Pages project `lumora` (dennussio's account, id 477fc1a9…) — https://lumora-du0.pages.dev
+
+## What changed 2026-11-28 02:00–02:05 (user: "pdp??")
+- **Product detail pages (PDPs) for all 24 products.** Single template
+  `product.html` + `renderPDP()` in app.js, rendering from the same PRODUCTS
+  array as the grid — one source of truth for price, spec, variants and
+  region rules; no second product list. Route: `/product?sku=<sku>`.
+- **Each PDP shows:** large real product photo (images/products/, reused),
+  name, category tag, price in the visitor's region currency (same pricing
+  logic as the grid), variant selector (same CCT/length options), eye-comfort
+  line for lighting products (Flicker-free · Low glare · CRI 90+ — the
+  store's published eye-comfort standard, linked to Eye & Spectrum; not
+  shown for cables/plugs/power strips, which are not lights), full spec list,
+  delivery + returns policy (same text as the homepage), an "Ask the Lumora
+  helper" button that opens the FAQ bot, related products from the same
+  category (up to 4, linked to their PDPs; hidden where a category has only
+  one product), and a working Add to basket (same cart as the grid).
+- **Region rules respected:** PDP Add to basket uses the same isBlocked() /
+  blockedLabel() / blockedNote() as the grid — US-blocked and UK-only
+  products show the same note and a disabled button.
+- **Cards link to PDPs:** photo + product name on every grid card (and every
+  related card) link to the PDP; the Add to basket button is outside the
+  link and keeps its current behaviour (adds to basket, never navigates).
+- **Design:** Apple-style, consistent with the scroll layout — big slogan
+  typography, airy sections; photo left / details right on desktop, stacked
+  on mobile. Unknown SKU renders a "couldn't find that product" page with a
+  link back to the shop.
+- **Clean URLs:** Cloudflare Pages 308-redirects `*.html` to the extensionless
+  path (verified: /index.html → /, /product.html?sku=… → /product?sku=…),
+  so all card/related/sitemap links use `/product?sku=<sku>`. The file on
+  disk stays product.html.
+- **Sitemap:** sitemap.xml now lists the homepage + all 24 PDP URLs.
+- **DEPLOYED + VERIFIED LIVE 2026-11-28 ~02:05:** repo main @ 973841f
+  (commits 1a612bd + 973841f), Cloudflare deploy OK. Homepage 200; 8 PDP
+  clean URLs checked live, all 200 (ceiling round, sensor cabinet, UK strip,
+  RGB strip, Tuya plug, Baseus cable, corn bulb, T8 10-pack); live app.js
+  contains renderPDP + clean PDP links; live sitemap has 24 clean PDP URLs;
+  live styles.css has .pdp rules; GET /api/faq 200; POST /api/checkout 503
+  (fail-closed, unconfigured — expected).
+- **Headless render check (local copy of the deployed code, Chromium
+  headless-shell):** PDP desktop 1440px (round ceiling light) + mobile 390px
+  (sensor cabinet) screenshots viewed — breadcrumb, photo, name, price,
+  variants, Add to basket, eye-comfort box, specs, delivery, Ask-bot button,
+  related products all render; mobile stacks cleanly. Homepage DOM contains
+  all 24 PDP links; invalid SKU renders the not-found page. NOTE: the
+  headless shell cannot reach the public internet from this VM, so these are
+  screenshots of the identical local code — the live site was verified
+  separately by curl (above).
+- **Not click-tested:** Add to basket on a PDP in a real browser (same
+  addToCart code path as the grid); blocked-state rendering on a PDP in the
+  US/IE region (shared isBlocked logic with the grid, screenshot-tested only
+  in the default UK region).
+
+## What changed 2026-11-28 01:52–02:05 (user follow-up: Apple-style scroll layout)
 - Homepage: HTTP 200, 16,872 bytes; carousel (4 slides, dots + arrows), FAQ bot widget, Eye & Spectrum directly below hero, product grid intact
 - Hero images (NEO-MODERN set, verified live by exact byte size): living-room 506410B, kids-studying 468607B, restaurant 603292B, retail 526133B — all HTTP 200
 - GET /api/faq → 200, Lumora FAQ list; POST /api/faq {"q":"how long does delivery take?"} → 200 matched:true, correct answer

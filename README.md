@@ -74,8 +74,9 @@ the Lumora homepage; `curl -X POST https://lumora-du0.pages.dev/api/checkout
 
 ## Files
 
-- `index.html` / `styles.css` / `app.js` — storefront, region switcher
-  (UK/IE/US), persistent cart, Eye & Spectrum section, order lookup.
+- `index.html` / `product.html` / `styles.css` / `app.js` — storefront, region switcher
+  (UK/IE/US), persistent cart, Eye & Spectrum section, order lookup; product.html is
+  the single PDP template (`/product?sku=<sku>`) rendering from app.js PRODUCTS.
 - `functions/api/_lib.js` — rates, charm pricing, shipping, Supabase helper.
 - `functions/api/checkout.js` — server-side price check, pending order,
   Stripe Checkout Session. Fail closed without keys.
