@@ -49,6 +49,14 @@ header.site {
   font-size: 12px; font-weight: 700; padding: 1px 5px; margin-left: 4px;
 }
 
+/* Menu bar — strip between header and hero */
+.menu-bar { background: var(--bg); border-bottom: 1px solid var(--line); }
+.menu-links { display: flex; gap: 26px; padding: 10px 22px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.menu-links::-webkit-scrollbar { display: none; }
+.menu-links a { color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+.menu-links a:hover { color: var(--amber-dark); text-decoration: underline; }
+#shop, #eyecare, #faq, #lookup, .story { scroll-margin-top: 100px; }
+
 /* Hero — split: copy left, carousel right */
 .hero {
   padding: 64px 0 40px;

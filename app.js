@@ -192,7 +192,7 @@ function renderProducts() {
     const items = PRODUCTS.filter(p => p.cat === cat);
     if (!items.length) return '';
     const story = CAT_STORY[cat];
-    return `<section class="story reveal">
+    return `<section class="story reveal" id="cat-${cat}">
       <p class="eyebrow">${CAT_LABELS[cat]}</p>
       <h3 class="slogan">${story.slogan}</h3>
       <figure class="story-img"><img src="/${story.img}" alt="${story.alt}" loading="lazy"></figure>
