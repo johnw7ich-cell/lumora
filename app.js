@@ -285,9 +285,152 @@ async function lookupOrder(e) {
   }
 }
 
+// --- FAQ bot widget (same pattern as Cuppa Panda's) ---
+// Rule-based: fixed approved answers, $0 running cost. Order lookup calls the
+// store's existing /api/order-status (order number + email). Refunds/disputes
+// route to emailing the store — the bot never promises a refund.
+const BOT_FAQS = [
+  { keys: ['deliver', 'shipping time', 'how long', 'arrive', 'postage time'], q: 'How long does delivery take?', a: 'Delivery takes 10–15 days to the UK, Ireland and the US. Lights are shipped from our supplier, so please allow the full window.' },
+  { keys: ['free delivery', 'free shipping', 'postage cost', 'shipping cost', 'delivery cost'], q: 'How much is delivery?', a: 'UK & Ireland: FREE over £30 / €35, otherwise £4.99 / €5.99. US: FREE over $75, otherwise $9.99.' },
+  { keys: ['return', 'refund', 'exchange', 'send back'], q: 'Can I return something?', a: '30-day returns on unopened items. If a light arrives faulty or damaged, tell us within 30 days and we replace it or refund you — no return shipping to pay. Email hello@lumora-led.example and a human will sort it out. (Refunds are handled by a human, not the bot.)' },
+  { keys: ['voltage', 'volt', 'plug', 'fitting', 'socket', 'work in'], q: 'Will a UK light work in the US (or the other way round)?', a: 'UK & Ireland run on 230V with a Type G plug; the US runs on 120V with Type A/B. Most of our fixtures are wide-voltage (AC 85–265V), so the electronics cope — but the fitting, plug and certification differ per market. The shop shows you the right version for your region.' },
+  { keys: ['eye', 'flicker', 'glare', 'blue light', 'cri', 'spectrum', 'hurt', 'headache', 'strain'], q: 'Is LED light bad for your eyes?', a: 'Not when it is made properly. Our range is flicker-free (Pst LM ≤ 1.0, SVM ≤ 0.4), low-glare (UGR < 19 on ceiling lights), CRI 90+, and IEC 62471 RG0/RG1 rated. Warm white (2700–3000K) keeps evening blue light low.' },
+  { keys: ['colour temp', 'color temp', 'kelvin', '2700', '3000', '4000', '6000', 'warm', 'cool', 'daylight', 'which light', 'reading', 'homework', 'bedroom', 'kitchen'], q: 'Which colour temperature should I choose?', a: '2700–3000K warm white for bedrooms and living rooms; 4000K neutral for kitchens, bathrooms, offices and homework; 6000K+ daylight for garages, workshops and task lighting — not bedrooms.' },
+  { keys: ['t8', 'tube', 'ballast', 'type a', 'type b', 'rewir'], q: 'T8 tubes — Type A or Type B? What does that mean?', a: 'Type A works with your existing fluorescent ballast (plug-and-play). Type B bypasses the ballast and needs rewiring by an electrician. Our tubes are sold as Type A/B — check your fitting before you order, and if in doubt, ask an electrician.' },
+  { keys: ['pay', 'payment', 'card', 'checkout'], q: 'How do I pay?', a: 'Pay securely with Stripe checkout (card). You are redirected to Stripe to pay — no card details touch our servers.' },
+  { keys: ['us', 'america', 'united states', 'ul', 'etl'], q: 'Can I order from the US?', a: 'We launch in the UK & Ireland first. US sales open once UL/ETL-listed stock is confirmed for each product — the shop says so per product, not per promise.' },
+  { keys: ['contact', 'email', 'human', 'help', 'talk to'], q: 'How can I contact you?', a: 'Email us anytime at hello@lumora-led.example — a human reads every message.' },
+];
+const BOT_HANDOFF = 'I can only answer our common questions. For refunds, address changes, payment issues or anything else, please email hello@lumora-led.example and a human will help you.';
+const BOT_STATUS = {
+  pending: 'Order received! Your payment is being confirmed — look out for your confirmation email.',
+  paid: 'Paid ✅ Thank you! We are preparing your order.',
+  fulfilled: 'Packed and ready to go 📦',
+  shipped: 'Shipped 🚚 It is on its way to you!',
+  delivered: 'Delivered 🎉 Enjoy your new lights!',
+  refunded: 'This order has been refunded. Check your email for the details.',
+  cancelled: 'This order was cancelled. If that is a surprise, email us and we will sort it out.',
+};
+const botState = { mode: 'faq', orderNo: '', started: false };
+function botAdd(text, who) {
+  const box = $('#botMsgs');
+  const d = document.createElement('div');
+  d.className = 'bmsg ' + who;
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+function botChips(faqs) {
+  const box = $('#botChips');
+  box.innerHTML = '';
+  const t = document.createElement('button');
+  t.type = 'button';
+  t.textContent = '📦 Track my order';
+  t.addEventListener('click', () => {
+    botAdd('Track my order', 'me');
+    botState.mode = 'track_no';
+    botAdd('Of course! What is your order number? It looks like LM-20261128-1234 and is in your confirmation email. (Type “cancel” to stop.)', 'bot');
+  });
+  box.appendChild(t);
+  faqs.slice(0, 6).forEach(f => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = f.q;
+    b.addEventListener('click', () => botAsk(f.q));
+    box.appendChild(b);
+  });
+}
+function botStart() {
+  if (botState.started) return;
+  botState.started = true;
+  botAdd('Hi! 💡 I am the Lumora helper. Ask me about delivery, returns, voltage, eye-care — or tap “Track my order” to check an order.', 'bot');
+  fetch('/api/faq').then(r => r.json()).then(d => botChips(d.faqs || BOT_FAQS)).catch(() => botChips(BOT_FAQS));
+}
+function botLocalAnswer(q) {
+  const s = q.toLowerCase();
+  const hit = BOT_FAQS.find(f => f.keys.some(k => s.indexOf(k) > -1));
+  botAdd(hit ? hit.a : BOT_HANDOFF, 'bot');
+}
+function botTrack(email) {
+  fetch('/api/order-status', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ order_no: botState.orderNo, email }),
+  })
+    .then(r => r.json().then(d => ({ ok: r.ok, d })))
+    .then(res => {
+      botState.mode = 'faq';
+      if (!res.ok) {
+        botAdd('Hmm, I could not find an order with that number and email. Please check both and try again — or email hello@lumora-led.example and we will look it up for you.', 'bot');
+        return;
+      }
+      const d = res.d;
+      const sym = { GBP: '£', EUR: '€', USD: '$' }[d.currency] || '';
+      let when = '';
+      try { when = ' (' + new Date(d.created_at).toLocaleDateString() + ')'; } catch (e) {}
+      const items = (d.items || []).map(i => `${i.name} × ${i.qty}`).join(', ');
+      botAdd('Order ' + d.order_no + when + ' — total ' + sym + (d.total_cents / 100).toFixed(2) + '\n' + (BOT_STATUS[d.status] || ('Status: ' + d.status)) + (items ? '\n' + items : ''), 'bot');
+    })
+    .catch(() => {
+      botState.mode = 'faq';
+      botAdd('Order tracking is unavailable right now — please email hello@lumora-led.example with your order number and we will check for you.', 'bot');
+    });
+}
+function botAsk(q) {
+  q = (q || '').trim();
+  if (!q) return;
+  botAdd(q, 'me');
+  if (botState.mode === 'track_no') {
+    if (q.toLowerCase() === 'cancel') {
+      botState.mode = 'faq';
+      botAdd('No problem — tracking cancelled. Ask me anything else!', 'bot');
+      return;
+    }
+    botState.orderNo = q.toUpperCase();
+    botState.mode = 'track_email';
+    botAdd('Thanks! And the email address you used for that order?', 'bot');
+    return;
+  }
+  if (botState.mode === 'track_email') {
+    if (q.toLowerCase() === 'cancel') {
+      botState.mode = 'faq';
+      botAdd('No problem — tracking cancelled. Ask me anything else!', 'bot');
+      return;
+    }
+    botAdd('Let me check…', 'bot');
+    botTrack(q);
+    return;
+  }
+  fetch('/api/faq', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ q }),
+  })
+    .then(r => r.json())
+    .then(d => botAdd(d.a || BOT_HANDOFF, 'bot'))
+    .catch(() => botLocalAnswer(q));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderRegion();
   initCarousel();
+  $('#botBtn').addEventListener('click', () => {
+    const p = $('#botPanel');
+    p.classList.toggle('open');
+    if (p.classList.contains('open')) { botStart(); $('#botInput').focus(); }
+  });
+  $('#botClose').addEventListener('click', () => $('#botPanel').classList.remove('open'));
+  $('#botSend').addEventListener('click', () => {
+    const i = $('#botInput');
+    botAsk(i.value);
+    i.value = '';
+  });
+  $('#botInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { botAsk(e.target.value); e.target.value = ''; }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') $('#botPanel').classList.remove('open');
+  });
   $$('.region button').forEach(b => b.addEventListener('click', () => {
     region = b.dataset.region;
     localStorage.setItem('lumora-region', region);

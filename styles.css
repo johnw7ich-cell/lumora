@@ -21,7 +21,7 @@ body {
   line-height: 1.55;
 }
 a { color: var(--amber-dark); }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
 
 /* Header */
 header.site {
@@ -51,8 +51,8 @@ header.site {
 
 /* Hero — split: copy left, carousel right */
 .hero {
-  padding: 46px 0 26px;
-  display: grid; grid-template-columns: 1.05fr 1fr; gap: 30px; align-items: center;
+  padding: 64px 0 40px;
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center;
 }
 .hero-copy { text-align: left; }
 .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 10px; }
@@ -107,13 +107,14 @@ header.site {
   .trustbar { justify-content: center; }
 }
 
-/* Sections */
-section { padding: 30px 0; }
+/* Sections — airy neo-modern spacing, hairline architectural dividers */
+section { padding: 52px 0; }
+main section + section { border-top: 1px solid var(--line); }
 section h2 { font-size: 26px; margin: 0 0 6px; }
 section .sub { color: var(--muted); margin: 0 0 20px; }
 
 /* Product grid */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 16px; display: flex; flex-direction: column; box-shadow: var(--shadow);
@@ -210,6 +211,56 @@ details p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .form-error { color: var(--red); font-size: 13.5px; margin-top: 10px; min-height: 18px; }
 .back-link { border: none; background: none; color: var(--amber-dark); cursor: pointer; font-size: 14px; padding: 0; margin-top: 6px; }
 
+/* FAQ bot widget (same pattern as Cuppa Panda's, Lumora palette) */
+#botBtn {
+  position: fixed; right: 18px; bottom: 18px; z-index: 80;
+  width: 58px; height: 58px; border-radius: 50%; border: none;
+  background: var(--ink); color: #fff; font-size: 24px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(36, 31, 26, .35);
+}
+#botPanel {
+  position: fixed; right: 18px; bottom: 86px; z-index: 81;
+  width: min(350px, 94vw); height: min(520px, 74vh);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: 0 18px 50px rgba(36, 31, 26, .28);
+  display: none; flex-direction: column; overflow: hidden;
+}
+#botPanel.open { display: flex; }
+#botPanel .bhead {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 13px 16px; background: var(--ink); color: #fff; font-size: 15px;
+}
+#botPanel .bhead .x {
+  border: none; background: rgba(255, 255, 255, .22); color: #fff;
+  width: 30px; height: 30px; border-radius: 50%; font-size: 14px; cursor: pointer;
+}
+#botMsgs {
+  flex: 1; overflow-y: auto; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px; background: var(--bg);
+}
+.bmsg {
+  max-width: 88%; padding: 9px 12px; border-radius: 14px;
+  font-size: 13.5px; line-height: 1.5; white-space: pre-line;
+}
+.bmsg.bot { background: var(--surface); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+.bmsg.me { background: var(--amber); color: var(--ink); align-self: flex-end; border-bottom-right-radius: 4px; }
+#botChips { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 12px; background: var(--bg); border-top: 1px solid var(--line); }
+#botChips:empty { display: none; }
+#botChips button {
+  border: 1px solid var(--amber-dark); background: var(--surface); color: var(--amber-dark);
+  border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+#botPanel .bfoot { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+#botInput {
+  flex: 1; border: 1px solid var(--line); border-radius: 999px;
+  padding: 9px 13px; font-size: 13.5px; min-width: 0; font-family: inherit;
+}
+#botSend {
+  border: none; background: var(--amber); color: var(--ink);
+  border-radius: 999px; padding: 9px 16px; font-weight: 800; cursor: pointer;
+}
+#botPanel .bnote { font-size: 11px; color: var(--muted); text-align: center; padding: 0 10px 9px; margin: 0; background: var(--surface); }
+
 /* Banner + toast */
 .banner {
   display: none; margin: 14px 0 0; padding: 12px 14px; border-radius: 10px;
@@ -225,7 +276,7 @@ details p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .toast.show { opacity: 1; }
 
 /* Footer */
-footer.site { border-top: 1px solid var(--line); margin-top: 30px; padding: 26px 0 40px; color: var(--muted); font-size: 13.5px; }
+footer.site { border-top: 1px solid var(--line); margin-top: 56px; padding: 36px 0 48px; color: var(--muted); font-size: 13.5px; }
 footer.site .cols { display: flex; gap: 30px; flex-wrap: wrap; }
 footer.site h4 { color: var(--ink); margin: 0 0 6px; font-size: 14px; }
 footer.site p { margin: 0 0 8px; }
