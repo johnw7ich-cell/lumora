@@ -10,9 +10,9 @@
 <style>
 .disclosure { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius); padding: 14px 16px; font-size: 14px; color: var(--muted); margin: 0 auto 8px; max-width: 720px; text-align: left; }
 .disclosure b { color: var(--ink); }
-.picks-featured .grid, .picks-all .grid { grid-template-columns: 1fr; }
-@media (min-width: 640px) { .picks-featured .grid, .picks-all .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .picks-featured .grid, .picks-all .grid { grid-template-columns: repeat(3, 1fr); } }
+.picks-featured .grid, .picks-items .grid { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .picks-featured .grid, .picks-items .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .picks-featured .grid, .picks-items .grid { grid-template-columns: repeat(3, 1fr); } }
 .buy-btn { display: block; text-align: center; margin-top: 10px; background: var(--ink); color: #fff; border-radius: 999px; padding: 11px; font-size: 15px; font-weight: 700; text-decoration: none; }
 .buy-btn:hover { text-decoration: underline; }
 .no-buy { font-size: 13.5px; color: var(--muted); margin-top: 10px; background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; }
@@ -200,10 +200,10 @@ body.se7enus-blue header.site { background: rgba(226, 238, 251, .95); }
     </div>
   </section>
 
-  <section class="picks-all">
-    <h2>All Lumora products</h2>
-    <p class="sub">The full range — same basket, same checkout, same 30% off sale as the rest of the store.</p>
-    <div class="grid" id="all-products-grid"></div>
+  <section class="picks-items">
+    <h2>All se7enus items</h2>
+    <p class="sub">Every pick from this week's Top 10 — all in one place.</p>
+    <div class="grid" id="all-se7enus-grid"></div>
   </section>
 
 </main>
@@ -302,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function () {
   renderStrip();
   // Keep the strip price in step when the region changes.
   document.querySelectorAll('.region button').forEach(function (b) {
-    b.addEventListener('click', function () { setTimeout(function () { renderStrip(); renderAllProducts(); }, 0); });
+    b.addEventListener('click', function () { setTimeout(renderStrip, 0); });
   });
   // The "All products" dropdown is built by app.js with homepage anchors
   // (#cat-…); on this page they must point back to the homepage.
@@ -316,44 +316,14 @@ document.addEventListener('DOMContentLoaded', function () {
   if (addBtn) addBtn.addEventListener('click', function () {
     if (window.addToCart) window.addToCart('lumora-rgb-strip-5m', 'RGB');
   });
-  // All Lumora products: plain 3-column grid rendered from the store's own
-  // PRODUCTS array (same source of truth as the homepage) — prices, sale
-  // factor, region rules and cart all come from app.js.
-  function renderAllProducts() {
-    var host = document.getElementById('all-products-grid');
-    if (!host || typeof PRODUCTS === 'undefined' || !window.priceHTML || !window.currency) return;
-    host.innerHTML = PRODUCTS.map(function (p) {
-      var blocked = window.isBlocked ? window.isBlocked(p) : false;
-      var label = (typeof CAT_LABELS !== 'undefined' && CAT_LABELS[p.cat]) ? CAT_LABELS[p.cat] : p.cat;
-      return '<article class="card">'
-        + '<a class="pdp-link" href="/product?sku=' + p.sku + '"><div class="art"><img src="/' + p.img + '" alt="' + p.name + '" loading="lazy"></div></a>'
-        + '<div class="tag">' + label + '</div>'
-        + '<h3><a class="pdp-link" href="/product?sku=' + p.sku + '">' + p.name + '</a></h3>'
-        + '<p class="blurb">' + p.blurb + '</p>'
-        + '<div class="spec">' + p.spec + '</div>'
-        + '<div class="price">' + window.priceHTML(p.usd, window.currency()) + '</div>'
-        + '<div class="variant-row" data-sku="' + p.sku + '">' + p.cct.map(function (c, i) {
-            return '<button data-variant="' + c + '" class="' + (i === 0 ? 'active' : '') + '">' + c + '</button>';
-          }).join('') + '</div>'
-        + '<button class="add-btn" data-sku="' + p.sku + '"' + (blocked ? ' disabled' : '') + '>' + (blocked && window.blockedLabel ? window.blockedLabel(p) : 'Add to basket') + '</button>'
-        + (blocked && window.blockedNote ? '<div class="us-note">' + window.blockedNote(p) + '</div>' : '')
-        + '</article>';
-    }).join('');
-    host.querySelectorAll('.variant-row button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        b.parentElement.querySelectorAll('button').forEach(function (x) { x.classList.remove('active'); });
-        b.classList.add('active');
-      });
-    });
-    host.querySelectorAll('.add-btn:not([disabled])').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var sku = b.dataset.sku;
-        var variant = b.closest('.card').querySelector('.variant-row button.active').dataset.variant;
-        if (window.addToCart) window.addToCart(sku, variant);
-      });
-    });
-  }
-  renderAllProducts();
+  // All se7enus items: the same 10 Top 10 cards, cloned from the hero
+  // carousel into a plain grid — one source of truth, no second copy.
+  (function () {
+    var host = document.getElementById('all-se7enus-grid');
+    var cards = document.querySelectorAll('#top10-carousel .card');
+    if (!host || !cards.length) return;
+    cards.forEach(function (c) { host.appendChild(c.cloneNode(true)); });
+  })();
   // Top 10 carousel: arrows + dots over the scroll-snap track.
   var car = document.getElementById('top10-carousel');
   var dotsWrap = document.getElementById('car-dots');
