@@ -1,0 +1,4 @@
+# se7enus subdomain: send every request to the picks page on the store host.
+# The picks page stays on led.supanovo.com/se7enus (same origin) so the
+# store cart (localStorage) keeps working; a separate origin would split it.
+https://se7enus.supanovo.com/* https://led.supanovo.com/se7enus 301
