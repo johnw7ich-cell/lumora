@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lumora.pages.dev/sitemap.xml
