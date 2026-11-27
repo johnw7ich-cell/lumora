@@ -1,7 +1,7 @@
 # Lumora LED — deploy status (2026-11-28 ~02:05 CST)
 
 ## Live and verified
-- Repo: https://github.com/johnw7ich-cell/lumora — main @ 973841f (PDPs)
+- Repo: https://github.com/johnw7ich-cell/lumora — main @ f5fd976 (story banners)
 - Cloudflare Pages project `lumora` (dennussio's account, id 477fc1a9…) — https://lumora-du0.pages.dev
 
 ## What changed 2026-11-28 02:05–02:10 (user follow-up: story banners)
