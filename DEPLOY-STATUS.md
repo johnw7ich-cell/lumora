@@ -1,13 +1,19 @@
-# Lumora LED — deploy status (2026-11-28 ~01:20 CST)
+# Lumora LED — deploy status (2026-11-28 ~01:36 CST)
 
 ## Live and verified
-- Repo: https://github.com/johnw7ich-cell/lumora — main @ 774cb5d (14 files + URL fix)
+- Repo: https://github.com/johnw7ich-cell/lumora — main @ ccb32ac (neo hero + FAQ bot)
 - Cloudflare Pages project `lumora` (dennussio's account, id 477fc1a9…) — https://lumora-du0.pages.dev
-- Homepage: HTTP 200, 10,094 bytes, contains "Lumora LED", Eye & Spectrum section, product grid
-- app.js: HTTP 200
-- POST /api/checkout with {} → 503 `{"error":"Checkout is not configured yet (store database missing)..."}`
-  — Functions ARE bundled (JSON, not homepage HTML) and checkout FAILS CLOSED as designed.
-- POST /api/order-status → 500 `{"error":"Supabase is not configured..."}` — same proof.
+- Homepage: HTTP 200, 16,872 bytes; carousel (4 slides, dots + arrows), FAQ bot widget, Eye & Spectrum directly below hero, product grid intact
+- Hero images (NEO-MODERN set, verified live by exact byte size): living-room 506410B, kids-studying 468607B, restaurant 603292B, retail 526133B — all HTTP 200
+- GET /api/faq → 200, Lumora FAQ list; POST /api/faq {"q":"how long does delivery take?"} → 200 matched:true, correct answer
+- POST /api/order-status {} → 400 "Order number and email are required" (endpoint live; Supabase still unconfigured)
+- app.js / styles.css: HTTP 200
+- NOTE: an interim deploy (commit e0ffe33, cosy hero set) went live ~01:31 and was superseded ~01:36 by the neo deploy (ccb32ac). Cosy image bytes survive only in that commit's git history — they are NOT in the current deploy.
+
+## What changed 2026-11-28 01:32–01:36 (user's update)
+- Hero images swapped to the neo-modern set (same 4 scenes, airy modern architecture); cosy files deleted from the working tree.
+- FAQ bot added, same pattern as Cuppa Panda's: floating 💡 widget, `functions/api/faq.js` (GET list + POST keyword match, Lumora policies, $0 rule-based), client-side fallback answers, order lookup by order number + email via the existing /api/order-status, refunds/disputes route to hello@lumora-led.example (placeholder). No new backend secrets. NOTE: bot order lookup is email-only — Lumora's /api/order-status takes {order_no, email}, no postcode field.
+- Background restyled CSS-only: wider wrap (1140px), section padding 52px, hairline dividers between sections, larger hero padding. Brand colours, headline, products, prices, cart, checkout untouched.
 
 ## Still needs Joh (nothing below is done)
 1. **Supabase project `lumora`** — no CLI/connector exists here, so Joh creates it
