@@ -22,26 +22,18 @@
 </header>
 
 <nav class="menu-bar" aria-label="Store sections">
-  <div class="wrap menu-links">
-    <a href="#shop">Shop the range</a>
-    <a href="#eyecare">Eye &amp; Spectrum</a>
-    <a href="#cat-strip">se7enus pick</a>
-    <a href="#faq">FAQ</a>
-    <a href="#lookup">Track order</a>
-  </div>
-</nav>
-
-<nav class="cat-menu" aria-label="Product categories">
-  <div class="wrap cat-chips">
-    <a href="#cat-ceiling">Ceiling</a>
-    <a href="#cat-downlight">Downlights</a>
-    <a href="#cat-bulbs">Bulbs</a>
-    <a href="#cat-strip">LED strips</a>
-    <a href="#cat-tube">Tubes</a>
-    <a href="#cat-sensor">Sensor lights</a>
-    <a href="#cat-cables">Charging cables</a>
-    <a href="#cat-plug">Smart plugs</a>
-    <a href="#cat-power">Power strips</a>
+  <div class="wrap menu-bar-inner">
+    <div class="menu-links">
+      <a href="#shop">Shop the range</a>
+      <a href="#eyecare">Eye &amp; Spectrum</a>
+      <a href="#cat-strip">se7enus pick</a>
+      <a href="#faq">FAQ</a>
+      <a href="#lookup">Track order</a>
+    </div>
+    <div class="menu-drop" id="all-products-drop">
+      <button type="button" class="menu-drop-btn" aria-haspopup="true" aria-expanded="false" aria-controls="all-products-panel">All products <span aria-hidden="true">▾</span></button>
+      <div class="menu-drop-panel" id="all-products-panel" role="menu"></div>
+    </div>
   </div>
 </nav>
 

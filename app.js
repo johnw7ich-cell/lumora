@@ -106,6 +106,38 @@ const CAT_LABELS = {
   strip: 'LED strips', tube: 'T8 LED tubes', sensor: 'Sensor lights',
   cables: 'Charging cables', plug: 'Smart plugs', power: 'Power strips',
 };
+// Short headings used in the "All products" jump menu.
+const CAT_SHORT = {
+  ceiling: 'Ceiling', downlight: 'Downlights', bulbs: 'Bulbs',
+  strip: 'LED strips', tube: 'Tubes', sensor: 'Sensor lights',
+  cables: 'Charging cables', plug: 'Smart plugs', power: 'Power strips',
+};
+
+// "All products" jump menu — built from PRODUCTS (single source of truth),
+// grouped under the 9 category headings. Category headings jump to the
+// category section; each product jumps to its PDP.
+function initAllProductsMenu() {
+  const drop = $('#all-products-drop');
+  const btn = drop && drop.querySelector('.menu-drop-btn');
+  const panel = $('#all-products-panel');
+  if (!drop || !btn || !panel) return;
+  panel.innerHTML = CAT_ORDER.map(cat => {
+    const items = PRODUCTS.filter(p => p.cat === cat);
+    if (!items.length) return '';
+    return `<div class="drop-group"><a class="drop-cat" href="#cat-${cat}">${CAT_SHORT[cat]}</a>` +
+      items.map(p => `<a class="drop-item" href="/product?sku=${p.sku}">${p.name}</a>`).join('') + `</div>`;
+  }).join('');
+  const setOpen = open => {
+    drop.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); setOpen(!drop.classList.contains('open')); });
+  drop.addEventListener('mouseenter', () => setOpen(true));
+  drop.addEventListener('mouseleave', () => setOpen(false));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', e => { if (!drop.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { setOpen(false); btn.blur(); } });
+}
 // Apple-style scroll story per category: one honest line taken from the
 // site's own copy, plus a large image reused from the project (hero images
 // or the category's real product photo). No new claims, prices or certs.
@@ -644,6 +676,7 @@ function botAsk(q) {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderRegion();
+  initAllProductsMenu();
   initCarousel();
   $('#botBtn').addEventListener('click', () => {
     const p = $('#botPanel');

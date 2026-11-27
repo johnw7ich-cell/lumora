@@ -51,20 +51,37 @@ header.site {
 
 /* Menu bar — strip between header and hero */
 .menu-bar { background: var(--bg); border-bottom: 1px solid var(--line); }
-.menu-links { display: flex; gap: 26px; padding: 10px 22px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.menu-bar-inner { display: flex; align-items: stretch; }
+.menu-links { flex: 1 1 auto; min-width: 0; display: flex; gap: 26px; padding: 10px 22px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .menu-links::-webkit-scrollbar { display: none; }
 .menu-links a { color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600; }
 .menu-links a:hover { color: var(--amber-dark); text-decoration: underline; }
 
-/* Category jump menu — chip row directly under the menu bar */
-.cat-menu { background: var(--bg); border-bottom: 1px solid var(--line); }
-.cat-chips { display: flex; gap: 8px; padding: 10px 22px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-.cat-chips::-webkit-scrollbar { display: none; }
-.cat-chips a {
-  flex: 0 0 auto; color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 600;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+/* "All products" jump menu — one dropdown holding every product */
+.menu-drop { position: relative; flex: 0 0 auto; display: flex; align-items: center; padding-right: 22px; }
+.menu-drop-btn {
+  background: none; border: 0; cursor: pointer; color: var(--ink); font: inherit;
+  font-size: 14.5px; font-weight: 600; padding: 10px 0; white-space: nowrap;
 }
-.cat-chips a:hover { border-color: var(--amber-dark); color: var(--amber-dark); }
+.menu-drop-btn:hover { color: var(--amber-dark); }
+.menu-drop-panel {
+  display: none; position: absolute; top: 100%; right: 12px; z-index: 50;
+  width: min(620px, 94vw); max-height: 72vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16); padding: 18px 20px;
+  grid-template-columns: repeat(3, 1fr); gap: 18px 22px;
+}
+.menu-drop.open .menu-drop-panel,
+.menu-drop:hover .menu-drop-panel,
+.menu-drop:focus-within .menu-drop-panel { display: grid; }
+.drop-group { display: flex; flex-direction: column; gap: 2px; }
+.drop-cat { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.drop-cat:hover { color: var(--amber-dark); text-decoration: underline; }
+.drop-item { color: var(--muted); text-decoration: none; font-size: 13.5px; line-height: 1.45; padding: 2px 0; }
+.drop-item:hover { color: var(--amber-dark); text-decoration: underline; }
+@media (max-width: 640px) {
+  .menu-drop-panel { grid-template-columns: repeat(2, 1fr); right: 8px; padding: 14px; }
+}
 
 /* Sale — 30% off storewide through Dec 25, 2026 */
 .sale-badge { display: inline-block; background: #c0392b; color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 8px; margin-right: 6px; vertical-align: middle; }
