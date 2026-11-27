@@ -41,6 +41,12 @@
 - Prices: all 16 new products are DRAFTS (AliExpress cost × ~2.75, .99
   endings) in app.js + supabase/seed.sql — Joh to confirm, same as the
   original 8.
+- **DEPLOYED + VERIFIED LIVE 2026-11-28 ~01:56:** repo main @ 283eede
+  (27 blobs), Cloudflare deploy OK (27 files, 9 already uploaded).
+  Homepage 200 (16,869B); live app.js contains 24 images/products/ refs +
+  new SKUs + CAT_ORDER + isBlocked; live styles.css contains .cat-head +
+  .art img rules; all 22 product images 200 with exact byte sizes matching
+  the repo files; shop sub text updated live.
 
 ## What changed 2026-11-28 01:32–01:36 (user's update)
 - Hero images swapped to the neo-modern set (same 4 scenes, airy modern architecture); cosy files deleted from the working tree.

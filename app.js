@@ -96,6 +96,20 @@ const CAT_LABELS = {
   strip: 'LED strips', tube: 'T8 LED tubes', sensor: 'Sensor lights',
   cables: 'Charging cables', plug: 'Smart plugs', power: 'Power strips',
 };
+// Apple-style scroll story per category: one honest line taken from the
+// site's own copy, plus a large image reused from the project (hero images
+// or the category's real product photo). No new claims, prices or certs.
+const CAT_STORY = {
+  ceiling: { slogan: 'One light. The whole room.', img: 'images/hero-living-room.jpg', alt: 'A living room lit by a ceiling light' },
+  downlight: { slogan: 'Focused light. Almost no glare.', img: 'images/products/cob-downlight.jpg', alt: 'A recessed COB downlight' },
+  bulbs: { slogan: 'Swap a bulb. Change the room.', img: 'images/products/gu10-bulbs-10.jpg', alt: 'Ten GU10 LED bulbs' },
+  strip: { slogan: '16 million colours.', img: 'images/products/rgb-strip.jpg', alt: 'Smart RGB LED strip reel with remote' },
+  tube: { slogan: 'Bright light for big spaces.', img: 'images/products/t8-tube.jpg', alt: 'T8 LED tube lights' },
+  sensor: { slogan: 'Light where you step.', img: 'images/products/sensor-cabinet-light.jpg', alt: 'A motion sensor cabinet light under a shelf' },
+  cables: { slogan: 'Fast charging for every day.', img: 'images/products/usbc-60w-pd.jpg', alt: 'A braided 60W USB-C cable' },
+  plug: { slogan: 'Your sockets, now smart.', img: 'images/products/sonoff-s60-uk.jpg', alt: 'SONOFF S60 UK smart plug' },
+  power: { slogan: 'One lead. The whole desk.', img: 'images/products/uk-strip-5gang.jpg', alt: 'UK extension lead with five sockets' },
+};
 
 function priceCents(usd, currency) {
   const unit = Math.floor(usd * (RATES[currency] ?? 1)) + 0.99;
@@ -152,12 +166,35 @@ function blockedNote(p) {
     : 'UK only — not available in Ireland yet.';
 }
 
+// Scroll-reveal: fade/slide story sections in as they enter the viewport,
+// with a subtle settle on the large images (CSS). Re-run after every
+// re-render (region switch rebuilds the grid); the old observer is dropped
+// first so nodes are never watched twice. No IntersectionObserver (very old
+// browsers) = everything visible immediately, never stuck hidden.
+let revealObserver = null;
+function initReveals() {
+  const els = $$('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => revealObserver.observe(el));
+}
+
 function renderProducts() {
   const grid = $('#product-grid');
   grid.innerHTML = CAT_ORDER.map(cat => {
     const items = PRODUCTS.filter(p => p.cat === cat);
     if (!items.length) return '';
-    return `<h3 class="cat-head">${CAT_LABELS[cat]}</h3><div class="grid">${items.map(p => {
+    const story = CAT_STORY[cat];
+    return `<section class="story reveal">
+      <p class="eyebrow">${CAT_LABELS[cat]}</p>
+      <h3 class="slogan">${story.slogan}</h3>
+      <figure class="story-img"><img src="/${story.img}" alt="${story.alt}" loading="lazy"></figure>
+      <div class="grid">${items.map(p => {
       const blocked = isBlocked(p);
       return `<article class="card">
       <div class="art"><img src="/${p.img}" alt="${p.name}" loading="lazy"></div>
@@ -171,7 +208,7 @@ function renderProducts() {
       <button class="add-btn" data-sku="${p.sku}" ${blocked ? 'disabled' : ''}>${blocked ? blockedLabel(p) : 'Add to basket'}</button>
       ${blocked ? `<div class="us-note">${blockedNote(p)}</div>` : ''}
     </article>`;
-    }).join('')}</div>`;
+    }).join('')}</div></section>`;
   }).join('');
   grid.querySelectorAll('.variant-row button').forEach(b => {
     b.addEventListener('click', () => {
@@ -186,6 +223,7 @@ function renderProducts() {
       addToCart(sku, variant);
     });
   });
+  initReveals();
 }
 
 function addToCart(sku, variant) {
