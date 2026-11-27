@@ -296,6 +296,12 @@ details p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
   background: var(--ink); color: #fff; font-size: 24px; cursor: pointer;
   box-shadow: 0 8px 22px rgba(36, 31, 26, .35);
 }
+#topBtn {
+  position: fixed; right: 18px; bottom: 86px; z-index: 80;
+  width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(36, 31, 26, .25);
+}
 #botPanel {
   position: fixed; right: 18px; bottom: 86px; z-index: 81;
   width: min(350px, 94vw); height: min(520px, 74vh);

@@ -236,3 +236,8 @@
 - Menu bar now has ONE "All products ▾" dropdown immediately after "Track order". Panel is built in JS from PRODUCTS (single source of truth): all 24 products grouped under 9 category headings; headings link to #cat-<cat>, products link to /product?sku=<sku>. Opens on hover (desktop) / tap (touch), closes on outside click and Escape, aria-expanded on the button. Panel is 3 columns desktop / 2 columns mobile, max-height 72vh scrollable.
 - Category chip row below the menu bar REMOVED (markup + CSS). Menu bar links, header, region switcher, basket, prices, cart, checkout, FAQ bot and sale logic untouched.
 - Verified: headless DOM has 24 drop-item + 9 drop-cat links, 0 chip-row refs; desktop + mobile renders viewed (closed + open); live homepage 200, "All products" present, chip row gone, live app.js has the dropdown code, /api/faq 200. Hover/click/Escape behaviour is code-verified, not clicked in a real browser.
+
+## 2026-11-28 03:04 — T8 re-source (option B)
+- Commit 95657a6, wrangler deploy 920fe7c3. New listing: AliExpress 2251801777724637 (Stareyes 18W 120cm G13, 1700lm, AC170-265V, 60pc lot $464.46 = $7.74/pc).
+- Photo images/products/t8-tube.jpg replaced (800x800, 52,123B) — bare G13 tube verified by viewing.
+- Draft prices: 2-pack $42.99, 10-pack $212.99 (x2.75 on pack cost, DRAFTS). Spec "18W each · G13 · 1,700 lm · AC170–265V"; CCT Warm White / Cool White. FAQ rewritten — no Type A/B claim. Verified live: photo 200/52,123B, app.js spec + prices, /api/faq new answer.

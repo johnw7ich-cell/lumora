@@ -53,7 +53,7 @@ const PRODUCTS = [
   { sku: 'lumora-t8-tube-2', name: 'T8 LED Tube 120cm, 2-pack', cat: 'tube', usd: 42.99, cct: ['Warm White', 'Cool White'], img: 'images/products/t8-tube.jpg', avail: 'UKIE',
     blurb: 'Two 120 cm G13 LED tubes for garages, kitchens and workshops.',
     spec: '18W each · G13 · 1,700 lm · AC170–265V' },
-  { sku: 'lumora-t8-tube-10', name: 'T8 LED Tube 120cm, 10-pack', cat: 'tube', usd: 212.99, cct: ['Warm White', 'Cool White'], img: 'images/products/t8-tube.jpg', avail: 'UKIE',
+  { sku: 'lumora-t8-tube-10', name: 'T8 LED Tube 120cm, 10-pack', cat: 'tube', usd: 180.99, cct: ['Warm White', 'Cool White'], img: 'images/products/t8-tube.jpg', avail: 'UKIE',
     blurb: 'Ten 120 cm G13 LED tubes — the bulk pack for a whole house, office or workshop.',
     spec: '18W each · G13 · 1,700 lm · AC170–265V' },
   { sku: 'lumora-sensor-cabinet', name: 'Motion Sensor Cabinet Light, USB', cat: 'sensor', usd: 4.99, cct: ['3000K', '4000K', '6000K'], img: 'images/products/sensor-cabinet-light.jpg', avail: 'ALL',
