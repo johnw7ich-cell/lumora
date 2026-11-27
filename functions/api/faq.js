@@ -33,7 +33,7 @@ const FAQS = [
     a: '2700–3000K warm white for bedrooms and living rooms; 4000K neutral for kitchens, bathrooms, offices and homework; 6000K+ daylight for garages, workshops and task lighting — not bedrooms.' },
   { id: 't8-types', keys: ['t8', 'tube', 'ballast', 'type a', 'type b', 'rewir'],
     q: 'T8 tubes — Type A or Type B? What does that mean?',
-    a: 'Type A works with your existing fluorescent ballast (plug-and-play). Type B bypasses the ballast and needs rewiring by an electrician. Our tubes are sold as Type A/B — check your fitting before you order, and if in doubt, ask an electrician.' },
+    a: 'Type A tubes work with your existing fluorescent ballast (plug-and-play). Type B tubes bypass the ballast and need rewiring by an electrician. Our supplier does not state a Type A/B rating for these tubes — they are mains-voltage G13 tubes (AC170–265V). If your fitting has a ballast or starter, ask an electrician to check whether it needs removing before you install them.' },
   { id: 'payment', keys: ['pay', 'payment', 'card', 'checkout'],
     q: 'How do I pay?',
     a: 'Pay securely with Stripe checkout (card). You are redirected to Stripe to pay — no card details touch our servers.' },

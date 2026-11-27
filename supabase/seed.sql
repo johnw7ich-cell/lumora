@@ -10,8 +10,8 @@
 --   COB downlight 10pk: cost $34.99-49.46 -> 59.99
 --   GU10 bulbs 10pk:  cost $2.71  -> 9.99
 --   RGB strip 5m:     cost ~$8-15 (not in research — verify) -> 24.99
---   T8 tube 2pk:      cost ~$2-7 each -> 19.99
---   T8 tube 10pk:     cost ~$2-7 each -> 59.99
+--   T8 tube 2pk:      cost $7.74 each (Stareyes 60pc lot $464.46) -> 42.99
+--   T8 tube 10pk:     cost $7.74 each (same lot) -> 212.99
 -- us_ok = false for all 8 launch products: no verified UL/ETL listing for any SKU.
 -- Flip to true per SKU only after the UL/ETL file is verified.
 -- NOTE: the image column points at the repo-hosted real product photo
@@ -24,8 +24,8 @@ insert into public.products (sku, name, category, usd_base, us_ok, meta, image) 
   ('lumora-cob-downlight-10',   'COB Downlight, 10-pack',             'downlight', 59.99, false, '3000/4000/6000K · GU10 · anti-glare · 8W each', 'images/products/cob-downlight.jpg'),
   ('lumora-gu10-bulbs-10',      'GU10 LED Bulbs, 10-pack',            'bulbs',     9.99, false, '3000/4000/6000K · 5W · 400 lm each', 'images/products/gu10-bulbs-10.jpg'),
   ('lumora-rgb-strip-5m',       'Smart RGB LED Strip 5m',             'strip',    24.99, false, 'WiFi + app · 16M colours · 12V DC · cuttable', 'images/products/rgb-strip.jpg'),
-  ('lumora-t8-tube-2',          'T8 LED Tube 120cm, 2-pack',          'tube',     19.99, false, '4000/5000/6500K · 18W · G13 · Type A/B — check ballast', 'images/products/t8-tube.jpg'),
-  ('lumora-t8-tube-10',         'T8 LED Tube 120cm, 10-pack',         'tube',     59.99, false, '4000/5000/6500K · 18W · G13 · Type A/B — check ballast', 'images/products/t8-tube.jpg')
+  ('lumora-t8-tube-2',          'T8 LED Tube 120cm, 2-pack',          'tube',     42.99, false, 'Warm White / Cool White · 18W · G13 · 1,700 lm · AC170–265V', 'images/products/t8-tube.jpg'),
+  ('lumora-t8-tube-10',         'T8 LED Tube 120cm, 10-pack',         'tube',     212.99, false, 'Warm White / Cool White · 18W · G13 · 1,700 lm · AC170–265V', 'images/products/t8-tube.jpg')
 on conflict (sku) do update set
   name = excluded.name, category = excluded.category,
   usd_base = excluded.usd_base, us_ok = excluded.us_ok, meta = excluded.meta,
