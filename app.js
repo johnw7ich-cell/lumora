@@ -100,7 +100,7 @@ const CAT_LABELS = {
 // site's own copy, plus a large image reused from the project (hero images
 // or the category's real product photo). No new claims, prices or certs.
 const CAT_STORY = {
-  ceiling: { slogan: 'One light. The whole room.', img: 'images/hero-living-room.jpg', alt: 'A living room lit by a ceiling light' },
+  ceiling: { slogan: 'One light. The whole room.', img: 'images/hero-restaurant.jpg', alt: 'Diners under warm pendant lights in a restaurant' },
   downlight: { slogan: 'Focused light. Almost no glare.', img: 'images/story-downlights.jpg', alt: 'A family living room lit by warm downlights' },
   bulbs: { slogan: 'Swap a bulb. Change the room.', img: 'images/story-bulbs.jpg', alt: 'A woman changing a bulb in a bedroom lamp' },
   strip: { slogan: '16 million colours.', img: 'images/story-strips.jpg', alt: 'A TV wall glowing with RGB strips' },
