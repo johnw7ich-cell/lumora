@@ -146,9 +146,11 @@ const $$ = s => [...document.querySelectorAll(s)];
 
 function renderRegion() {
   $$('.region button').forEach(b => b.classList.toggle('active', b.dataset.region === region));
-  $('#region-note').textContent = REGIONS[region].label +
+  const rn = $('#region-note');
+  if (rn) rn.textContent = REGIONS[region].label +
     (region === 'US' ? ' — US launch follows once UL/ETL-listed stock is confirmed.' : ' — free delivery over ' + money(FREE_SHIP_THRESHOLD[currency()], currency()) + '.');
-  renderProducts();
+  if ($('#product-grid')) renderProducts();
+  if ($('#pdp')) renderPDP();
   renderCart();
 }
 
@@ -197,9 +199,9 @@ function renderProducts() {
       <div class="grid">${items.map(p => {
       const blocked = isBlocked(p);
       return `<article class="card">
-      <div class="art"><img src="/${p.img}" alt="${p.name}" loading="lazy"></div>
+      <a class="pdp-link" href="/product.html?sku=${p.sku}"><div class="art"><img src="/${p.img}" alt="${p.name}" loading="lazy"></div></a>
       <div class="tag">${CAT_LABELS[p.cat]}</div>
-      <h3>${p.name}</h3>
+      <h3><a class="pdp-link" href="/product.html?sku=${p.sku}">${p.name}</a></h3>
       <p class="blurb">${p.blurb}</p>
       <div class="spec">${p.spec}</div>
       <div class="price">${money(priceCents(p.usd, currency()), currency())}</div>
@@ -224,6 +226,82 @@ function renderProducts() {
     });
   });
   initReveals();
+}
+
+// --- Product detail page (product.html?sku=...) ---
+// Renders from the same PRODUCTS array as the grid — one source of truth
+// for price, spec, variants and region rules. No second product list.
+const EYE_CATS = ['ceiling', 'downlight', 'bulbs', 'strip', 'tube', 'sensor'];
+function renderPDP() {
+  const host = $('#pdp');
+  if (!host) return;
+  const sku = new URLSearchParams(location.search).get('sku');
+  const p = PRODUCTS.find(x => x.sku === sku);
+  if (!p) {
+    document.title = 'Product not found — Lumora LED';
+    host.innerHTML = `<nav class="crumbs"><a href="/">Home</a> / <a href="/#shop">Shop the range</a></nav>
+      <section class="pdp-missing"><h1>We couldn't find that product.</h1>
+      <p>It may have been removed, or the link is out of date.</p>
+      <a class="cta" href="/#shop">Back to the shop</a></section>`;
+    return;
+  }
+  document.title = p.name + ' — Lumora LED';
+  const blocked = isBlocked(p);
+  const related = PRODUCTS.filter(x => x.cat === p.cat && x.sku !== p.sku).slice(0, 4);
+  const specItems = p.spec.split(' · ').map(s => `<li>${s}</li>`).join('');
+  const eyeBox = EYE_CATS.includes(p.cat) ? `<div class="eye-box">
+      <h3>Easy on the eyes</h3>
+      <p><b>Flicker-free</b> · <b>Low glare</b> · <b>CRI 90+</b> — every light we sell is picked to our eye-comfort standard: flicker-free drivers (Pst LM ≤ 1.0, SVM ≤ 0.4), low glare (UGR &lt; 19 on ceiling lights), CRI 90+ on the main range, IEC 62471 RG0/RG1. <a href="/#eyecare">See Eye &amp; Spectrum →</a></p>
+    </div>` : '';
+  host.innerHTML = `<nav class="crumbs"><a href="/">Home</a> / <a href="/#shop">Shop the range</a> / <span>${CAT_LABELS[p.cat]}</span></nav>
+    <div class="pdp">
+      <figure class="pdp-photo"><img src="/${p.img}" alt="${p.name}"></figure>
+      <div class="pdp-info">
+        <div class="tag">${CAT_LABELS[p.cat]}</div>
+        <h1>${p.name}</h1>
+        <p class="pdp-blurb">${p.blurb}</p>
+        <div class="pdp-price">${money(priceCents(p.usd, currency()), currency())}</div>
+        <div class="variant-row" id="pdp-variants">${p.cct.map((c, i) =>
+          `<button data-variant="${c}" class="${i === 0 ? 'active' : ''}">${c}</button>`).join('')}</div>
+        <button class="add-btn pdp-add" id="pdp-add" ${blocked ? 'disabled' : ''}>${blocked ? blockedLabel(p) : 'Add to basket'}</button>
+        ${blocked ? `<div class="us-note">${blockedNote(p)}</div>` : ''}
+        ${eyeBox}
+        <div class="pdp-specs"><h3>Specifications</h3><ul>${specItems}</ul></div>
+        <div class="pdp-delivery"><h3>Delivery &amp; returns</h3>
+          <p>Delivery takes 10–15 days to the UK, Ireland and the US. UK &amp; Ireland: free delivery over £30 / €35, otherwise £4.99 / €5.99. US: free over $75, otherwise $9.99.</p>
+          <p>30-day returns on unopened items. If a light arrives faulty or damaged, tell us within 30 days and we replace it or refund you — no return shipping to pay.</p>
+        </div>
+        <button class="ask-bot" id="pdp-ask-bot" type="button">💡 Ask the Lumora helper</button>
+      </div>
+    </div>
+    ${related.length ? `<section class="pdp-related"><h2>More ${CAT_LABELS[p.cat].toLowerCase()}</h2>
+      <div class="grid">${related.map(r => `<article class="card">
+        <a class="pdp-link" href="/product.html?sku=${r.sku}"><div class="art"><img src="/${r.img}" alt="${r.name}" loading="lazy"></div></a>
+        <div class="tag">${CAT_LABELS[r.cat]}</div>
+        <h3><a class="pdp-link" href="/product.html?sku=${r.sku}">${r.name}</a></h3>
+        <div class="price">${money(priceCents(r.usd, currency()), currency())}</div>
+      </article>`).join('')}</div></section>` : ''}`;
+  host.querySelectorAll('#pdp-variants button').forEach(b => {
+    b.addEventListener('click', () => {
+      host.querySelectorAll('#pdp-variants button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+  const addBtn = $('#pdp-add');
+  if (addBtn && !addBtn.disabled) {
+    addBtn.addEventListener('click', () => {
+      const variant = host.querySelector('#pdp-variants button.active').dataset.variant;
+      addToCart(p.sku, variant);
+    });
+  }
+  const askBtn = $('#pdp-ask-bot');
+  if (askBtn) askBtn.addEventListener('click', () => {
+    const panel = $('#botPanel');
+    panel.classList.add('open');
+    botStart();
+    const input = $('#botInput');
+    if (input) input.focus();
+  });
 }
 
 function addToCart(sku, variant) {
@@ -547,7 +625,8 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#to-checkout').addEventListener('click', () => showStep('checkout'));
   $('#back-to-cart').addEventListener('click', () => showStep('cart'));
   $('#checkout-form').addEventListener('submit', submitCheckout);
-  $('#lookup-form').addEventListener('submit', lookupOrder);
+  const lookupForm = $('#lookup-form');
+  if (lookupForm) lookupForm.addEventListener('submit', lookupOrder);
 
   // Return from Stripe: show a banner and clear the basket on a paid order.
   const params = new URLSearchParams(location.search);

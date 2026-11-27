@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora LED — Product</title>
+<meta name="description" content="Lumora LED — product details, honest specs, flicker-free eye comfort, delivery and returns.">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">Lumora <span>LED</span></a>
+    <nav class="region" aria-label="Region">
+      <button data-region="UK">🇬🇧 UK</button>
+      <button data-region="IE">🇮🇪 Ireland</button>
+      <button data-region="US">🇺🇸 US</button>
+    </nav>
+    <button class="cart-btn" id="cart-btn" type="button">Basket<span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner" id="banner" role="status"></div>
+  <div id="pdp"></div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <h4>Lumora LED</h4>
+      <p>LED ceiling lights, downlights, bulbs &amp; tubes.<br>UK · Ireland · US</p>
+    </div>
+    <div>
+      <h4>Seen on TikTok</h4>
+      <p>Smart home finds daily on <a href="https://www.tiktok.com/@se7enus" target="_blank" rel="noopener">@se7enus</a> —<br>that is where most of our customers find us.</p>
+    </div>
+    <div>
+      <h4>Good to know</h4>
+      <p>Secure payment by Stripe. No card details touch our servers.<br>Generic unbranded fittings — no counterfeit brands, ever.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Basket">
+  <button class="close" id="drawer-close" type="button" aria-label="Close">×</button>
+  <div id="step-cart">
+    <h2>Your basket</h2>
+    <div id="cart-body"></div>
+    <div id="cart-totals"></div>
+    <button class="checkout-btn" id="to-checkout" type="button" disabled>Checkout →</button>
+  </div>
+  <div id="step-checkout" style="display:none;">
+    <h2>Checkout</h2>
+    <p style="font-size:13.5px;color:var(--muted);margin:0;">Secure payment by Stripe. You will be redirected to Stripe to pay — no card details touch our servers.</p>
+    <form class="checkout-form" id="checkout-form">
+      <label for="co-name">Full name</label>
+      <input id="co-name" required autocomplete="name">
+      <label for="co-email">Email</label>
+      <input id="co-email" type="email" required autocomplete="email">
+      <label for="co-line1">Address line 1</label>
+      <input id="co-line1" required autocomplete="address-line1">
+      <label for="co-line2">Address line 2 (optional)</label>
+      <input id="co-line2" autocomplete="address-line2">
+      <label for="co-city">Town / city</label>
+      <input id="co-city" required autocomplete="address-level2">
+      <label for="co-postcode">Postcode / ZIP</label>
+      <input id="co-postcode" required autocomplete="postal-code">
+      <label for="co-country">Country</label>
+      <select id="co-country" required>
+        <option>United Kingdom</option>
+        <option>Ireland</option>
+        <option>United States</option>
+        <option>Other</option>
+      </select>
+      <div class="form-error" id="form-error"></div>
+      <button class="checkout-btn" id="pay-btn" type="submit">Pay securely</button>
+      <button class="back-link" id="back-to-cart" type="button">← Back to basket</button>
+    </form>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<button id="botBtn" type="button" aria-label="Chat with Lumora help">💡</button>
+<div id="botPanel" role="dialog" aria-label="Lumora help chat">
+  <div class="bhead"><b>💡 Lumora help</b><button class="x" id="botClose" type="button" aria-label="Close chat">✕</button></div>
+  <div id="botMsgs"></div>
+  <div id="botChips"></div>
+  <div class="bfoot">
+    <input id="botInput" type="text" placeholder="Ask about delivery, returns, voltage…" autocomplete="off">
+    <button id="botSend" type="button">Send</button>
+  </div>
+  <p class="bnote">Answers come from our published FAQs — refunds are handled by a human, not the bot.</p>
+</div>
+</body>
+</html>
